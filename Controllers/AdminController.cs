@@ -19,19 +19,41 @@ namespace WebMyPham.Controllers
         public IActionResult Dashboard()
         {
             ViewData["Active"] = "Dashboard";
+
             ViewBag.TotalProducts = _context.Products.Count();
             ViewBag.TotalOrders = _context.Orders.Count();
             ViewBag.TotalUsers = _context.Users.Count();
 
-            ViewBag.TotalRevenue =
-                _context.Orders.Sum(x => (decimal?)x.TotalAmount) ?? 0;
+            ViewBag.TotalRevenue = _context.Orders
+                .Where(x => x.Status != "Đã hủy")
+                .Sum(x => (decimal?)x.TotalAmount) ?? 0;
 
-            ViewBag.LatestOrders = _context.Orders
-                .OrderByDescending(x => x.Id)
-                .Take(5)
-                .ToList();
+            ViewBag.TodayRevenue = _context.Orders
+                .Where(x => x.Status != "Đã hủy" && x.OrderDate.Date == DateTime.Today)
+                .Sum(x => (decimal?)x.TotalAmount) ?? 0;
 
-            // Doanh thu thật theo 7 tháng gần nhất
+            ViewBag.TodayOrders = _context.Orders
+                .Count(x => x.Status != "Đã hủy" && x.OrderDate.Date == DateTime.Today);
+
+            var revenueByDay = new List<decimal>();
+            var dayLabels = new List<string>();
+
+            for (int i = 6; i >= 0; i--)
+            {
+                var day = DateTime.Today.AddDays(-i);
+
+                var revenue = _context.Orders
+                    .Where(x => x.Status != "Đã hủy" && x.OrderDate.Date == day.Date)
+                    .Sum(x => (decimal?)x.TotalAmount) ?? 0;
+
+                revenueByDay.Add(revenue);
+                dayLabels.Add(day.ToString("dd/MM"));
+            }
+
+            ViewBag.RevenueByDay = revenueByDay;
+            ViewBag.DayLabels = dayLabels;
+            ViewBag.MaxDayRevenue = revenueByDay.Max() == 0 ? 1 : revenueByDay.Max();
+
             var revenueByMonth = new List<decimal>();
 
             for (int i = 6; i >= 0; i--)
@@ -40,7 +62,10 @@ namespace WebMyPham.Controllers
                 var year = DateTime.Now.AddMonths(-i).Year;
 
                 var revenue = _context.Orders
-                    .Where(x => x.OrderDate.Month == month && x.OrderDate.Year == year)
+                    .Where(x =>
+                        x.Status != "Đã hủy" &&
+                        x.OrderDate.Month == month &&
+                        x.OrderDate.Year == year)
                     .Sum(x => (decimal?)x.TotalAmount) ?? 0;
 
                 revenueByMonth.Add(revenue);
@@ -49,7 +74,6 @@ namespace WebMyPham.Controllers
             ViewBag.RevenueByMonth = revenueByMonth;
             ViewBag.MaxRevenue = revenueByMonth.Max() == 0 ? 1 : revenueByMonth.Max();
 
-            // Doanh thu 5 năm gần nhất
             var revenueByYear = new List<decimal>();
             var yearLabels = new List<int>();
 
@@ -58,7 +82,7 @@ namespace WebMyPham.Controllers
                 int year = DateTime.Now.Year - i;
 
                 var revenue = _context.Orders
-                    .Where(x => x.OrderDate.Year == year)
+                    .Where(x => x.Status != "Đã hủy" && x.OrderDate.Year == year)
                     .Sum(x => (decimal?)x.TotalAmount) ?? 0;
 
                 revenueByYear.Add(revenue);
@@ -68,7 +92,12 @@ namespace WebMyPham.Controllers
             ViewBag.RevenueByYear = revenueByYear;
             ViewBag.YearLabels = yearLabels;
             ViewBag.MaxYearRevenue = revenueByYear.Max() == 0 ? 1 : revenueByYear.Max();
-            // Hoạt động mới thật
+
+            ViewBag.LatestOrders = _context.Orders
+                .OrderByDescending(x => x.Id)
+                .Take(5)
+                .ToList();
+
             ViewBag.NewOrders = _context.Orders
                 .OrderByDescending(x => x.Id)
                 .Take(3)
@@ -101,7 +130,6 @@ namespace WebMyPham.Controllers
             return View(products);
         }
 
-        // XUẤT BÁO CÁO
         // XUẤT BÁO CÁO EXCEL
         public IActionResult ExportReport()
         {
@@ -170,7 +198,13 @@ namespace WebMyPham.Controllers
             }
         }
         // QUẢN LÝ ĐƠN HÀNG
-        public IActionResult Orders(string? keyword, string? status, DateTime? orderDate, string? paymentMethod, string? priceRange)
+        public IActionResult Orders(
+      string? keyword,
+      string? status,
+      DateTime? orderDate,
+      string? paymentMethod,
+      string? priceRange,
+      int page = 1)
         {
             ViewData["Active"] = "Orders";
             ViewBag.Keyword = keyword;
@@ -178,6 +212,10 @@ namespace WebMyPham.Controllers
             ViewBag.OrderDate = orderDate?.ToString("yyyy-MM-dd");
             ViewBag.PaymentMethod = paymentMethod;
             ViewBag.PriceRange = priceRange;
+
+            const int pageSize = 5;
+
+            if (page < 1) page = 1;
 
             var orders = _context.Orders.AsQueryable();
 
@@ -206,7 +244,23 @@ namespace WebMyPham.Controllers
             else if (priceRange == "over1000")
                 orders = orders.Where(x => x.TotalAmount > 1000000);
 
-            return View(orders.OrderByDescending(x => x.Id).ToList());
+            var totalItems = orders.Count();
+            var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
+            if (totalPages == 0) totalPages = 1;
+            if (page > totalPages) page = totalPages;
+
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+            ViewBag.TotalItems = totalItems;
+
+            var result = orders
+                .OrderByDescending(x => x.Id)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            return View(result);
         }
 
         // CHI TIẾT ĐƠN HÀNG
@@ -578,8 +632,25 @@ namespace WebMyPham.Controllers
             var order = _context.Orders.FirstOrDefault(x => x.Id == id);
 
             if (order == null)
-            {
                 return NotFound();
+
+            // Nếu chuyển sang Đã hủy lần đầu
+            if (status == "Đã hủy" && order.Status != "Đã hủy")
+            {
+                var details = _context.OrderDetails
+                    .Where(x => x.OrderId == order.Id)
+                    .ToList();
+
+                foreach (var item in details)
+                {
+                    var product = _context.Products
+                        .FirstOrDefault(x => x.Id == item.ProductId);
+
+                    if (product != null)
+                    {
+                        product.Stock += item.Quantity;
+                    }
+                }
             }
 
             order.Status = status;
@@ -634,7 +705,6 @@ namespace WebMyPham.Controllers
 
             _context.Orders.Add(order);
             _context.SaveChanges();
-
             for (int i = 0; i < productIds.Length; i++)
             {
                 var product = _context.Products.Find(productIds[i]);
@@ -642,9 +712,18 @@ namespace WebMyPham.Controllers
                 if (product == null) continue;
 
                 int quantity = quantities[i] <= 0 ? 1 : quantities[i];
+
+                if (product.Stock < quantity)
+                {
+                    TempData["Error"] = $"Sản phẩm {product.Name} chỉ còn {product.Stock} sản phẩm.";
+                    return RedirectToAction("CreateOrder");
+                }
+
                 decimal lineTotal = product.Price * quantity;
 
                 total += lineTotal;
+
+                product.Stock -= quantity;
 
                 _context.OrderDetails.Add(new OrderDetail
                 {

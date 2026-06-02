@@ -389,6 +389,7 @@ body.admin-body {
         grid-template-columns: 1fr;
     }
 }
+
 .order-header {
     display: flex;
     justify-content: space-between;
@@ -692,6 +693,7 @@ body.admin-body {
     font-weight: 800;
     text-decoration: none;
 }
+
 .settings-title {
     margin-bottom: 45px;
 }
@@ -847,6 +849,7 @@ body.admin-body {
         font-weight: 800;
         font-size: 16px;
     }
+
 .logo-preview {
     width: 110px;
     height: 110px;
@@ -854,6 +857,7 @@ body.admin-body {
     border: 2px dashed #bbb;
     background: #f3dec4;
 }
+
 .status-select {
     border: none;
     border-radius: 999px;
@@ -867,6 +871,7 @@ body.admin-body {
     .status-select:focus {
         outline: none;
     }
+
 .admin-action-buttons {
     display: flex;
     gap: 12px;
@@ -896,279 +901,349 @@ body.admin-body {
         background: #111;
         color: #fff;
     }
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 24px;
-    align-items: stretch;
+
+/* ===== CLEAN DASHBOARD OVERRIDE - GIỐNG MẪU, GỌN LẠI ===== */
+
+.dashboard-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-top: 34px;
 }
 
-.bar-chart {
-    height: 260px;
-    display: flex;
-    align-items: flex-end;
-    gap: 46px;
-    padding: 30px 30px 0;
-    border-bottom: 1px solid #eee;
-    overflow: hidden;
-}
+    .dashboard-page .admin-title-row {
+        margin-bottom: 30px;
+    }
 
-    .bar-chart .bar {
-        position: relative;
-        width: 54px;
-        cursor: pointer;
-    },
-
-        .bar-chart .bar.active {
-            background: #111;
+        .dashboard-page .admin-title-row h2 {
+            font-size: 34px;
+            letter-spacing: -1px;
         }
 
-.chart-labels {
-    display: flex;
-    justify-content: space-around;
-    padding: 14px 30px 8px;
-    color: #888;
-    font-size: 13px;
+        .dashboard-page .admin-title-row p {
+            font-size: 14px;
+            color: #777;
+        }
+
+/* Ẩn biểu đồ ngày để không tạo khoảng trắng số 1 */
+.day-chart {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-.activity-box {
-    max-height: 430px;
-    overflow-y: auto;
-}
-
-.activity-list div {
-    margin-bottom: 20px;
-}
-.activity-list b {
-    display: block;
-    margin-bottom: 6px;
-}
-
-.activity-list span {
-    color: #777;
-    font-size: 13px;
-}
-.chart-wrap {
-    position: relative;
-}
-
-.bar-chart .bar {
-    position: relative;
-    cursor: pointer;
-}
-
-.bar-tooltip {
-    display: none;
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: #111;
-    color: #fff;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    white-space: nowrap;
-    z-index: 10;
-}
-
-.chart-tabs button {
-    cursor: pointer;
-}
-
-    .chart-tabs button.active {
-        background: #fff;
-        color: #111;
-        font-weight: 800;
-        .dashboard-grid
-
-{
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 22px;
-    margin-bottom: 24px;
-    align-items: stretch;
-}
-
-.chart-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 26px;
-    box-shadow: 0 8px 24px rgba(0,0,0,.025);
-}
-
-.chart-wrap {
-    width: 100%;
-}
-
-.bar-chart {
-    height: 270px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-around;
+/* Card thống kê */
+.summary-grid {
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
-    padding: 30px 20px 0;
-    border-bottom: 1px solid var(--border);
-    overflow: visible;
+    margin-bottom: 24px;
 }
 
-    .bar-chart .bar {
-        width: 48px;
-        min-height: 8px;
-        max-height: 240px;
-        background: linear-gradient(180deg, #ded8cf 0%, #eee9e4 100%);
-        border-radius: 9px 9px 0 0;
-        position: relative;
+.admin-card,
+.chart-card,
+.activity-card,
+.admin-table-box {
+    border-radius: 14px;
+    border: 1px solid #eee9e4;
+    box-shadow: none;
+    background: #fff;
+}
+
+.admin-card {
+    min-height: 145px;
+    padding: 24px;
+}
+
+.card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #f5f2ef;
+    color: #111;
+}
+
+/* Bố cục biểu đồ + hoạt động mới */
+.dashboard-grid {
+    display: grid !important;
+    grid-template-columns: 68% 32% !important;
+    gap: 20px !important;
+    align-items: start !important;
+    margin-bottom: 24px !important;
+}
+
+/* Biểu đồ */
+.chart-card {
+    height: 420px !important;
+    min-height: 420px !important;
+    padding: 22px 26px !important;
+    overflow: hidden !important;
+}
+
+.card-header {
+    margin-bottom: 16px !important;
+}
+
+    .card-header h3,
+    .activity-card h3 {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+.chart-tabs {
+    background: #f5f2ef;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+    .chart-tabs button {
+        border: 0;
+        background: transparent;
+        padding: 8px 16px;
+        border-radius: 7px;
+        font-weight: 700;
         cursor: pointer;
     }
 
+        .chart-tabs button.active {
+            background: #fff;
+            color: #111;
+        }
+
+.chart-wrap {
+    width: 100%;
+    height: 330px;
+}
+
+.bar-chart {
+    height: 280px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: space-around !important;
+    gap: 20px !important;
+    padding: 42px 24px 0 !important;
+    border-bottom: 1px solid #eee9e4 !important;
+    overflow: visible !important;
+}
+
+    .bar-chart .bar {
+        width: 52px !important;
+        min-height: 8px !important;
+        max-height: 250px !important;
+        background: #e5dfd7 !important;
+        border-radius: 0 !important;
+        position: relative !important;
+        cursor: pointer !important;
+        transition: .2s ease;
+    }
+
         .bar-chart .bar.active {
-            background: #111;
+            background: #111 !important;
+        }
+
+        .bar-chart .bar:hover {
+            transform: translateY(-4px);
         }
 
 .chart-labels {
-    display: flex;
-    justify-content: space-around;
-    padding: 14px 20px 0;
-    color: #777;
-    font-size: 12px;
+    display: flex !important;
+    justify-content: space-around !important;
+    padding: 14px 24px 0 !important;
+    color: #777 !important;
+    font-size: 12px !important;
+    margin-top: 0 !important;
 }
 
-.bar-chart .bar {
-    position: relative;
-    cursor: pointer;
-}
-
+/* Tooltip cột */
+.revenue-tooltip,
 .bar-tooltip {
-    display: none;
-    position: absolute;
-    bottom: calc(100% + 12px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: #111;
-    color: #fff;
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    z-index: 99;
-}
-.bar-tooltip {
-    display: none !important;
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: #111;
-    color: #fff;
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    z-index: 999;
-}
-
-.bar:hover .bar-tooltip {
-    display: block !important;
-}
-.revenue-tooltip {
-    display: none !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: calc(100% + 10px) !important;
+    transform: translateX(-50%) translateY(6px) !important;
+    background: #111 !important;
+    color: #fff !important;
+    padding: 7px 10px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
     opacity: 0 !important;
     visibility: hidden !important;
-    position: absolute;
-    bottom: calc(100% + 12px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: #111;
-    color: #fff;
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    z-index: 9999;
-}
-
-.bar-chart .bar:hover .revenue-tooltip {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-.bar-chart .bar {
-    position: relative !important;
-    overflow: visible !important;
-}
-/* FIX: chỉ hiện doanh thu khi rê chuột vào đúng cột */
-.bar .revenue-tooltip,
-.bar .bar-tooltip,
-.bar.active .revenue-tooltip,
-.bar.active .bar-tooltip {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-}
-
-.bar:hover .revenue-tooltip,
-.bar:hover .bar-tooltip {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-.admin-validation {
-    max-width: 1100px;
-    margin: 0 0 18px;
-    color: #b91c1c;
-    font-weight: 700;
-}
-
-/* FIX CHART TOOLTIP: chỉ hiện doanh thu khi rê chuột vào cột */
-.bar-chart { padding-top: 38px; }
-.bar { position: relative; transition: .2s ease; cursor: pointer; }
-.bar:hover { transform: translateY(-4px); filter: brightness(.96); }
-.bar .revenue-tooltip,
-.bar .bar-tooltip {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 10px);
-    transform: translateX(-50%) translateY(6px);
-    background: #111;
-    color: #fff;
-    padding: 7px 10px;
-    border-radius: 8px;
-    font-size: 12px;
-    line-height: 1;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    z-index: 5;
+    pointer-events: none !important;
+    z-index: 999 !important;
     box-shadow: 0 8px 18px rgba(0,0,0,.18);
 }
-.bar .revenue-tooltip::after,
-.bar .bar-tooltip::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    transform: translateX(-50%);
-    border: 6px solid transparent;
-    border-top-color: #111;
-}
+
 .bar:hover .revenue-tooltip,
 .bar:hover .bar-tooltip {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(-50%) translateY(0) !important;
 }
 
-/* AJAX loading + toast for admin */
-.ajax-topbar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:99999;overflow:hidden;background:rgba(0,0,0,.06)}
-.ajax-topbar:before{content:"";display:block;height:100%;width:35%;background:#111;animation:ajaxSlide .85s infinite ease-in-out}
-@keyframes ajaxSlide{0%{transform:translateX(-120%)}100%{transform:translateX(310%)}}
-body.ajax-loading{cursor:progress}.admin-content{transition:opacity .15s ease}body.ajax-loading .admin-content{opacity:.62;pointer-events:none}
-.ajax-toast-wrap{position:fixed;right:22px;bottom:22px;z-index:100000;display:flex;flex-direction:column;gap:10px}.ajax-toast{min-width:230px;max-width:360px;padding:13px 16px;border-radius:14px;background:#111;color:#fff;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.18);opacity:0;transform:translateY(12px);transition:.25s ease}.ajax-toast.show{opacity:1;transform:translateY(0)}.ajax-toast.error{background:#b42318}.ajax-toast.success{background:#111}
+/* Hoạt động mới - phần số 2 gọn lại */
+.activity-card {
+    height: 420px !important;
+    min-height: 420px !important;
+    padding: 22px !important;
+    overflow: hidden !important;
+}
+
+.activity-list {
+    display: block !important;
+    max-height: 340px !important;
+    overflow-y: auto !important;
+    padding-right: 8px !important;
+}
+
+    .activity-list::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .activity-list::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 10px;
+    }
+
+.activity-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding-bottom: 13px !important;
+    margin-bottom: 13px !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+}
+
+.activity-icon {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 9px !important;
+    background: #f5f2ef !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+}
+
+.activity-list b {
+    display: block;
+    font-size: 13px !important;
+    margin-bottom: 5px !important;
+}
+
+.activity-list span {
+    display: block;
+    color: #777;
+    font-size: 12px !important;
+    line-height: 1.4;
+}
+
+/* Bảng đơn hàng */
+.admin-table-box {
+    margin-top: 24px !important;
+}
+
+.dashboard-footer {
+    margin-top: 38px;
+    padding: 28px 0 10px;
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+    font-size: 13px;
+}
+
+    .dashboard-footer a {
+        color: #777;
+        text-decoration: none;
+        margin-left: 28px;
+    }
+
+.btn-primary {
+    border-radius: 9px;
+    background: #000;
+}
+
+/* Tắt thanh loading đen trên đầu nếu có */
+.ajax-topbar {
+    display: none !important;
+}
+
+body.ajax-loading .admin-content {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Phân trang */
+.admin-pagination {
+    margin: 45px 0 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-btn {
+    min-width: 62px;
+    height: 62px;
+    padding: 0 20px;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    background: #fff;
+    color: #000;
+    font-size: 22px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+    .page-btn.active,
+    .page-btn:hover {
+        background: #050505;
+        color: #fff;
+        border-color: #050505;
+    }
+
+    .page-btn.disabled {
+        pointer-events: none;
+        color: #aaa;
+        background: #fff;
+        border-color: #eee;
+    }
+
+.page-nav {
+    min-width: 120px;
+}
+
+@media (max-width: 1000px) {
+    .dashboard-grid,
+    .summary-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .chart-card,
+    .activity-card {
+        height: auto !important;
+        min-height: auto !important;
+    }
+}
+/* PHÂN TRANG NHỎ LẠI */
+.admin-pagination {
+    margin: 28px 0 20px !important;
+    gap: 8px !important;
+}
+
+.page-btn {
+    min-width: 42px !important;
+    height: 42px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+.page-nav {
+    min-width: 86px !important;
+}

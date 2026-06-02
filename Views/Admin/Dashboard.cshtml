@@ -14,12 +14,13 @@
     var newUsers = ViewBag.NewUsersList as List<WebMyPham.Models.User> ?? new List<WebMyPham.Models.User>();
     var lowStocks = ViewBag.LowStockProducts as List<WebMyPham.Models.Product> ?? new List<WebMyPham.Models.Product>();
 }
-<div class="admin-content">
+
+<div class="admin-content dashboard-page">
 
     <div class="admin-title-row">
         <div>
             <h2>Tổng quan hệ thống</h2>
-            <p>Dữ liệu được cập nhật mới nhất hôm nay.</p>
+            <p>Quản lý cấu hình cửa hàng và theo dõi hoạt động kinh doanh của bạn.</p>
         </div>
 
         <a href="/Admin/ExportReport" class="btn-primary">
@@ -30,7 +31,7 @@
     <div class="summary-grid">
         <div class="admin-card">
             <div class="card-top">
-                <div class="card-icon purple">💳</div>
+                <div class="card-icon">💵</div>
                 <span class="green-text">+12.5%</span>
             </div>
             <p class="stat-label">Tổng doanh thu</p>
@@ -39,7 +40,7 @@
 
         <div class="admin-card">
             <div class="card-top">
-                <div class="card-icon green">🛍</div>
+                <div class="card-icon">🛍</div>
                 <span class="green-text">+8.2%</span>
             </div>
             <p class="stat-label">Đơn hàng mới</p>
@@ -48,16 +49,15 @@
 
         <div class="admin-card">
             <div class="card-top">
-                <div class="card-icon orange">👤</div>
+                <div class="card-icon">👥</div>
                 <span class="red-text">-2.1%</span>
             </div>
-            <p class="stat-label">Khách hàng</p>
+            <p class="stat-label">Khách hàng mới</p>
             <p class="stat-number">@ViewBag.TotalUsers Users</p>
         </div>
     </div>
 
     <div class="dashboard-grid">
-
         <div class="chart-card">
             <div class="card-header">
                 <h3>Biểu đồ Tăng trưởng</h3>
@@ -80,9 +80,7 @@
 
                         <div class="bar @(monthIndex == revenues.Count ? "active" : "")"
                              style="height:@height%">
-                            <span class="revenue-tooltip">
-                                @revenue.ToString("N0")đ
-                            </span>
+                            <span class="revenue-tooltip">@revenue.ToString("N0")đ</span>
                         </div>
 
                         monthIndex++;
@@ -109,11 +107,10 @@
 
                         <div class="bar @(yIndex == yearRevenues.Count ? "active" : "")"
                              style="height:@height%">
+                            <span class="revenue-tooltip">@revenue.ToString("N0")đ</span>
+                        </div>
 
-                            <span class="bar-tooltip">
-                                @revenue.ToString("N0")đ
-                            </span>
-                        </div>                 
+                        yIndex++;
                     }
                 </div>
 
@@ -132,41 +129,39 @@
             <div class="activity-list">
                 @foreach (var order in newOrders)
                 {
-                    <div>
-                        <b>Đơn hàng #SKN-@order.Id</b>
-                        <span>@order.FullName - @order.OrderDate.ToString("dd/MM/yyyy")</span>
+                    <div class="activity-item">
+                        <div class="activity-icon">🛒</div>
+                        <div>
+                            <b>Đơn hàng #SKN-@order.Id</b>
+                            <span>@order.FullName - @order.OrderDate.ToString("dd/MM/yyyy")</span>
+                        </div>
                     </div>
                 }
 
                 @foreach (var user in newUsers)
                 {
-                    <div>
-                        <b>Người dùng mới</b>
-                        <span>@user.FullName - @user.Email</span>
+                    <div class="activity-item">
+                        <div class="activity-icon">👤</div>
+                        <div>
+                            <b>Người dùng mới</b>
+                            <span>@user.FullName - @user.Email</span>
+                        </div>
                     </div>
                 }
 
                 @foreach (var product in lowStocks)
                 {
-                    <div>
-                        <b>Cảnh báo kho hàng</b>
-                        <span>@product.Name còn @product.Stock sản phẩm</span>
+                    <div class="activity-item">
+                        <div class="activity-icon">⭐</div>
+                        <div>
+                            <b>Cảnh báo kho hàng</b>
+                            <span>@product.Name còn @product.Stock sản phẩm</span>
+                        </div>
                     </div>
                 }
             </div>
         </div>
-
     </div>
-
-    <script>
-        function showChart(type, btn) {
-            document.getElementById("monthChart").style.display = type === "month" ? "block" : "none";
-            document.getElementById("yearChart").style.display = type === "year" ? "block" : "none";
-
-            document.querySelectorAll(".chart-tabs button").forEach(x => x.classList.remove("active"));
-            btn.classList.add("active");
-        }
-    </script>
 
     <div class="admin-table-box">
         <div class="admin-table-title">
@@ -181,7 +176,7 @@
                     <th>Ngày đặt</th>
                     <th>Tổng tiền</th>
                     <th>Trạng thái</th>
-                    <th>Xem</th>
+                    <th>Hành động</th>
                 </tr>
             </thead>
 
@@ -192,7 +187,7 @@
                         <td class="admin-order-id">#SKN-@item.Id</td>
                         <td>@item.FullName</td>
                         <td>@item.OrderDate.ToString("dd/MM/yyyy")</td>
-                        <td>@item.TotalAmount.ToString("N0")đ</td>
+                        <td><b>@item.TotalAmount.ToString("N0")đ</b></td>
                         <td><span class="admin-status">@item.Status</span></td>
                         <td>
                             <a href="/Admin/OrderDetail/@item.Id" class="admin-view-btn">👁</a>
@@ -203,4 +198,22 @@
         </table>
     </div>
 
+    <div class="dashboard-footer">
+        <span>© 2026 Skince Vietnam. All rights reserved.</span>
+        <div>
+            <a href="#">Điều khoản</a>
+            <a href="#">Bảo mật</a>
+            <a href="#">Liên hệ</a>
+        </div>
+    </div>
 </div>
+
+<script>
+    function showChart(type, btn) {
+        document.getElementById("monthChart").style.display = type === "month" ? "block" : "none";
+        document.getElementById("yearChart").style.display = type === "year" ? "block" : "none";
+
+        document.querySelectorAll(".chart-tabs button").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+    }
+</script>

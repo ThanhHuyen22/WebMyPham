@@ -90,3 +90,46 @@
         }
     </tbody>
 </table>
+@if (ViewBag.TotalPages > 1)
+{
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+
+    <div class="admin-pagination">
+        <a asp-action="Orders"
+           asp-controller="Admin"
+           asp-route-page="@(currentPage - 1)"
+           asp-route-status="@ViewBag.Status"
+           asp-route-orderDate="@ViewBag.OrderDate"
+           asp-route-paymentMethod="@ViewBag.PaymentMethod"
+           asp-route-priceRange="@ViewBag.PriceRange"
+           class="page-btn page-nav @(currentPage == 1 ? "disabled" : "")">
+            ‹ Trước
+        </a>
+
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            <a asp-action="Orders"
+               asp-controller="Admin"
+               asp-route-page="@i"
+               asp-route-status="@ViewBag.Status"
+               asp-route-orderDate="@ViewBag.OrderDate"
+               asp-route-paymentMethod="@ViewBag.PaymentMethod"
+               asp-route-priceRange="@ViewBag.PriceRange"
+               class="page-btn @(currentPage == i ? "active" : "")">
+                @i
+            </a>
+        }
+
+        <a asp-action="Orders"
+           asp-controller="Admin"
+           asp-route-page="@(currentPage + 1)"
+           asp-route-status="@ViewBag.Status"
+           asp-route-orderDate="@ViewBag.OrderDate"
+           asp-route-paymentMethod="@ViewBag.PaymentMethod"
+           asp-route-priceRange="@ViewBag.PriceRange"
+           class="page-btn page-nav @(currentPage == totalPages ? "disabled" : "")">
+            Sau ›
+        </a>
+    </div>
+}
