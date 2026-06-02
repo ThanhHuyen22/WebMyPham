@@ -1,0 +1,174 @@
+@model WebMyPham.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    var related = ViewBag.RelatedProducts as List<WebMyPham.Models.Product>;
+}
+
+<div class="detail-page">
+
+    <div class="detail-breadcrumb">
+        TRANG CHỦ / CỬA HÀNG / SẢN PHẨM / <b>@Model.Name</b>
+    </div>
+
+    <div class="product-detail-layout">
+
+        <div class="detail-left">
+            <div class="main-product-img">
+                <img src="@Model.ImageUrl" alt="@Model.Name" />
+            </div>
+
+            <div class="thumb-list">
+                <img src="@Model.ImageUrl" />
+                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348" />
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" />
+                <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108" />
+            </div>
+        </div>
+
+        <div class="detail-right">
+
+            <span class="detail-badge">BÁN CHẠY NHẤT</span>
+
+            <h1>@Model.Name</h1>
+
+            <div class="detail-price">
+                @Model.Price.ToString("N0") đ
+            </div>
+
+            <p class="detail-desc">
+                @Model.Description
+            </p>
+
+            <div class="detail-icons">
+                <span>◎ Thuần chay</span>
+                <span>◎ Không cồn</span>
+            </div>
+            <div class="product-volume">
+                <p>DUNG TÍCH</p>
+
+                <div class="volume-options">
+                    <button type="button" class="volume-btn" data-volume="30ml">30ml</button>
+                    <button type="button" class="volume-btn" data-volume="50ml">50ml</button>
+                    <button type="button" class="volume-btn" data-volume="100ml">100ml</button>
+                </div>
+
+                <div id="volumeError" style="display:none;color:red;margin-top:10px;">
+                    Vui lòng chọn dung tích trước.
+                </div>
+            </div>
+
+            <form id="buyNowForm" method="post" action="/Product/BuyNow">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="volume" class="selectedVolume" />
+                <button type="submit" class="buy-btn">MUA NGAY</button>
+            </form>
+            <form id="addCartForm" method="post" action="/Product/AddToCart">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="volume" id="addCartVolume" />
+
+                <button type="submit" class="cart-btn">
+                    THÊM VÀO GIỎ HÀNG
+                </button>
+            </form>
+
+            <script>
+                let selectedVolume = "";
+
+                document.querySelectorAll(".volume-btn").forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        selectedVolume = this.dataset.volume;
+
+                        document.querySelectorAll(".volume-btn").forEach(x => x.classList.remove("active"));
+                        this.classList.add("active");
+
+                        document.querySelectorAll("input[name='volume']").forEach(input => {
+                            input.value = selectedVolume;
+                        });
+
+                        document.getElementById("volumeError").style.display = "none";
+                    });
+                });
+
+                function validateVolume(e) {
+                    if (selectedVolume === "") {
+                        e.preventDefault();
+                        document.getElementById("volumeError").style.display = "block";
+                    }
+                }
+
+                document.getElementById("buyNowForm").addEventListener("submit", validateVolume);
+                document.getElementById("addCartForm").addEventListener("submit", validateVolume);
+            </script>
+
+            <div class="detail-policy">
+                <div>
+                    <b>Giao hàng miễn phí</b>
+                    <p>Cho tất cả các đơn hàng trên 500.000 đ.</p>
+                </div>
+
+                <div>
+                    <b>Cam kết chính hãng</b>
+                    <p>Sản phẩm được nhập khẩu trực tiếp và kiểm định lâm sàng.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="product-tabs">
+        <a class="active">THÀNH PHẦN</a>
+        <a>CÁCH SỬ DỤNG</a>
+        <a>ĐÁNH GIÁ KHÁCH HÀNG</a>
+    </div>
+
+    <div class="ingredient-section">
+        <div>
+            <h3>Phức hợp dưỡng ẩm đa tầng</h3>
+            <p>
+                Bảng thành phần tối giản nhưng hiệu quả cao, tập trung vào việc phục hồi
+                hàng rào bảo vệ da tự nhiên, không chứa hương liệu tổng hợp.
+            </p>
+        </div>
+
+        <div class="ingredient-grid">
+            <div>
+                <b>Hyaluronic Acid</b>
+                <p>Giữ nước gấp 1000 lần trọng lượng của nó.</p>
+            </div>
+            <div>
+                <b>Vitamin B5</b>
+                <p>Làm dịu và thúc đẩy quá trình hồi phục da.</p>
+            </div>
+            <div>
+                <b>Ceramide</b>
+                <p>Củng cố hàng rào lipid bảo vệ da.</p>
+            </div>
+            <div>
+                <b>Glycerin</b>
+                <p>Duy trì độ mềm mại và ngăn ngừa khô ráp.</p>
+            </div>
+        </div>
+    </div>
+
+    @if (related != null && related.Any())
+    {
+        <h2 class="related-title">Có thể bạn quan tâm</h2>
+
+        <div class="related-grid">
+            @foreach (var item in related)
+            {
+                <div class="related-card">
+                    <a href="/Product/Detail/@item.Id">
+                        <img src="@item.ImageUrl" />
+                    </a>
+                    <h3>@item.Name</h3>
+                    <p>@item.Price.ToString("N0") đ</p>
+                </div>
+            }
+        </div>
+    }
+
+
+</div>

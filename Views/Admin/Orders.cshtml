@@ -1,0 +1,92 @@
+@model List<WebMyPham.Models.Order>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    ViewData["Active"] = "Orders";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    string currentStatus = ViewBag.Status as string ?? "";
+    string currentDate = ViewBag.OrderDate as string ?? "";
+    string currentPayment = ViewBag.PaymentMethod as string ?? "";
+    string currentPrice = ViewBag.PriceRange as string ?? "";
+}
+
+<section class="order-header">
+    <div>
+        <p>MANAGEMENT › ĐƠN HÀNG</p>
+        <h1>Quản lý Đơn hàng</h1>
+    </div>
+
+    <div class="order-actions">
+        <a href="/Admin/ExportReport" class="btn-outline">⬇ Xuất báo cáo</a>
+        <a href="/Admin/CreateOrder" class="btn-black">+ Tạo đơn mới</a>
+    </div>
+</section>
+
+<div class="tabs">
+    <a class="@(string.IsNullOrEmpty(currentStatus) ? "active" : "")" href="/Admin/Orders">Tất cả</a>
+    <a class="@(currentStatus == "Đang xử lý" ? "active" : "")" href="/Admin/Orders?status=Đang xử lý">Đang xử lý</a>
+    <a class="@(currentStatus == "Đã giao" ? "active" : "")" href="/Admin/Orders?status=Đã giao">Đã giao</a>
+    <a class="@(currentStatus == "Đã hủy" ? "active" : "")" href="/Admin/Orders?status=Đã hủy">Đã hủy</a>
+</div>
+
+<form method="get" action="/Admin/Orders" class="filters order-filter-form">
+    <input type="hidden" name="status" value="@currentStatus" />
+    <input type="date" name="orderDate" value="@currentDate" onchange="this.form.submit()" />
+    <select name="paymentMethod" onchange="this.form.submit()">
+        <option value="">Tất cả thanh toán</option>
+        <option value="COD" selected="@(currentPayment == "COD")">COD</option>
+        <option value="Chuyển khoản" selected="@(currentPayment == "Chuyển khoản")">Chuyển khoản</option>
+        <option value="Ví điện tử" selected="@(currentPayment == "Ví điện tử")">Ví điện tử</option>
+    </select>
+    <select name="priceRange" onchange="this.form.submit()">
+        <option value="">Mọi giá trị</option>
+        <option value="under500" selected="@(currentPrice == "under500")">Dưới 500.000đ</option>
+        <option value="500to1000" selected="@(currentPrice == "500to1000")">500.000đ - 1.000.000đ</option>
+        <option value="over1000" selected="@(currentPrice == "over1000")">Trên 1.000.000đ</option>
+    </select>
+    <a href="/Admin/Orders">☰ Xóa bộ lọc</a>
+</form>
+
+<table class="order-table">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Thanh toán</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr><td colspan="7" style="text-align:center;padding:35px;color:#777">Không có đơn hàng phù hợp bộ lọc.</td></tr>
+        }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><b>#SK-@item.Id.ToString("00000")</b></td>
+                <td><b>@item.FullName</b><br /><small>@item.UserEmail</small></td>
+                <td>@item.OrderDate.ToString("dd/MM/yyyy")</td>
+                <td>@(string.IsNullOrEmpty(item.PaymentMethod) ? "COD" : item.PaymentMethod)</td>
+                <td><b>@item.TotalAmount.ToString("N0")đ</b></td>
+                <td>
+                    <form method="post" action="/Admin/UpdateOrderStatus" class="status-form">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <select name="status" onchange="this.form.submit()" class="status-select">
+                            <option value="Chờ xác nhận" selected="@(item.Status == "Chờ xác nhận")">Chờ xác nhận</option>
+                            <option value="Đang xử lý" selected="@(item.Status == "Đang xử lý")">Đang xử lý</option>
+                            <option value="Đang giao" selected="@(item.Status == "Đang giao")">Đang giao</option>
+                            <option value="Đã giao" selected="@(item.Status == "Đã giao")">Đã giao</option>
+                            <option value="Đã hủy" selected="@(item.Status == "Đã hủy")">Đã hủy</option>
+                        </select>
+                    </form>
+                </td>
+                <td><a href="/Admin/OrderDetail/@item.Id">👁</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

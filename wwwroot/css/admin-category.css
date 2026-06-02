@@ -1,0 +1,121 @@
+﻿.admin-category-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 35px 25px;
+}
+
+.admin-page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 35px;
+}
+
+    .admin-page-head h1 {
+        font-size: 46px;
+        margin: 10px 0;
+    }
+
+    .admin-page-head p {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .admin-page-head span {
+        font-size: 18px;
+        color: #555;
+    }
+
+.admin-head-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-cancel,
+.btn-save {
+    padding: 14px 28px;
+    font-weight: 800;
+    text-decoration: none;
+    border: 1px solid #111;
+}
+
+.btn-cancel {
+    background: #fff;
+    color: #111;
+}
+
+.btn-save {
+    background: #000;
+    color: #fff;
+}
+
+.category-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.admin-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 32px;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 8px rgba(0,0,0,.08);
+}
+
+    .admin-card h2 {
+        font-size: 26px;
+        margin-bottom: 22px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .admin-card label {
+        display: block;
+        margin: 18px 0 8px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .admin-card input,
+    .admin-card textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    .admin-card textarea {
+        height: 140px;
+        resize: none;
+    }
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fafafa;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.upload-box {
+    height: 230px;
+    border: 2px dashed #bbb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-bottom: 18px;
+}

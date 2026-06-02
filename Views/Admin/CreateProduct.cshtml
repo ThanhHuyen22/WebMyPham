@@ -1,0 +1,139 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model WebMyPham.Models.Product
+
+@{
+    ViewData["Title"] = "Tạo sản phẩm";
+    ViewData["Active"] = "Products";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/admin-product-form-new.css" asp-append-version="true" />
+}
+
+<form method="post" action="/Admin/CreateProduct" enctype="multipart/form-data" class="product-form-page">
+    <div asp-validation-summary="All" class="admin-validation"></div>
+    <div class="form-head">
+        <div>
+            <p>SẢN PHẨM › THÊM MỚI</p>
+            <h1>Tạo sản phẩm</h1>
+        </div>
+        <div class="head-actions">
+            <a href="/Admin/Products">Hủy bỏ</a>
+            <button type="submit">Lưu sản phẩm</button>
+        </div>
+    </div>
+
+    <div class="product-form-grid">
+        <section>
+            <div class="admin-card form-card">
+                <h2>Thông tin cơ bản</h2>
+                <label>Tên sản phẩm</label>
+                <input asp-for="Name" placeholder="Nhập tên sản phẩm..." required />
+
+                <div class="two-col">
+                    <div>
+                        <label>Danh mục</label>
+                        <select asp-for="Category" required>
+                            <option value="">Chọn danh mục</option>
+                            @foreach (var item in ViewBag.Categories)
+                            {
+                                <option value="@item.Name">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label>Thương hiệu</label>
+                        <select asp-for="Brand">
+                            <option value="">Chọn thương hiệu</option>
+                            @foreach (var item in ViewBag.Brands)
+                            {
+                                <option value="@item.Name">@item.Name</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <label>Mô tả chi tiết</label>
+                <textarea asp-for="Description" placeholder="Viết mô tả về sản phẩm, thành phần và cách sử dụng..."></textarea>
+            </div>
+
+            <div class="admin-card form-card">
+                <h2>Hình ảnh sản phẩm</h2>
+                <div class="upload-box">
+                    <div>
+                        <b>📷 Tải ảnh chính</b>
+                        <small>Chọn ảnh từ máy hoặc dán URL bên dưới</small>
+                        <input type="file" name="ImageFile" accept="image/png,image/jpeg,image/webp" />
+                    </div>
+                    <img id="previewImg" src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/products/serum1.webp" : Model.ImageUrl)" />
+                </div>
+                <input asp-for="ImageUrl" id="imageUrlInput" placeholder="/images/products/product.jpg" />
+            </div>
+
+            <div class="admin-card form-card">
+                <h2>Giá & Kho hàng</h2>
+                <div class="two-col">
+                    <div><label>Giá bán (VNĐ)</label><input asp-for="Price" placeholder="0" required /></div>
+                    <div><label>Số lượng tồn kho</label><input asp-for="Stock" placeholder="100" required /></div>
+                </div>
+            </div>
+
+            <div class="admin-card form-card">
+                <h2>Phân loại</h2>
+                <label>Dung tích / kích thước</label>
+                <input type="hidden" asp-for="Volume" id="Volume" />
+                <div class="size-options" data-target="Volume">
+                    <button type="button" data-value="30ML" class="active">30ML</button>
+                    <button type="button" data-value="50ML">50ML</button>
+                    <button type="button" data-value="100ML">100ML</button>
+                    <button type="button" data-value="200ML">200ML</button>
+                </div>
+            </div>
+        </section>
+
+        <aside>
+            <div class="admin-card form-card sticky-card">
+                <h2>Trạng thái</h2>
+                <label class="check-row"><span>Hiển thị sản phẩm trên cửa hàng</span><input asp-for="IsActive" type="checkbox" /></label>
+
+                <label>Thẻ / Nhãn sản phẩm</label>
+                <input asp-for="Tags" id="Tags" placeholder="Ví dụ: Thuần chay, Organic, Bán chạy" />
+                <div class="tag-suggestions">
+                    <button type="button" data-tag="Thuần chay">Thuần chay</button>
+                    <button type="button" data-tag="Organic">Organic</button>
+                    <button type="button" data-tag="Da nhạy cảm">Da nhạy cảm</button>
+                    <button type="button" data-tag="Bán chạy">Bán chạy</button>
+                </div>
+                <div class="warning-box">Sản phẩm sau khi lưu sẽ xuất hiện theo trạng thái bạn chọn.</div>
+                <button type="submit" class="save-full">Lưu sản phẩm</button>
+            </div>
+        </aside>
+    </div>
+</form>
+
+@section Scripts {
+<script>
+    document.querySelectorAll('.size-options button').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.size-options button').forEach(x => x.classList.remove('active'));
+            this.classList.add('active');
+            document.getElementById('Volume').value = this.dataset.value;
+        });
+    });
+    if (!document.getElementById('Volume').value) document.getElementById('Volume').value = '30ML';
+
+    document.querySelectorAll('.tag-suggestions button').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const input = document.getElementById('Tags');
+            const tags = input.value.split(',').map(x => x.trim()).filter(Boolean);
+            if (!tags.includes(this.dataset.tag)) tags.push(this.dataset.tag);
+            input.value = tags.join(', ');
+        });
+    });
+
+    document.getElementById('imageUrlInput').addEventListener('input', function(){
+        document.getElementById('previewImg').src = this.value || '/images/products/serum1.webp';
+    });
+</script>
+}

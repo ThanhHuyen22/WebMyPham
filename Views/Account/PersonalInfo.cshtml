@@ -1,0 +1,64 @@
+﻿@model WebMyPham.Models.User
+@{
+    ViewData["Title"] = "Cài đặt tài khoản";
+    ViewBag.AccountPage = "Setting";
+}
+
+<link rel="stylesheet" href="/css/account-sidebar.css" />
+<link rel="stylesheet" href="/css/profile-edit.css" />
+
+@if (Model == null)
+{
+    <div class="account-page"><div>Không tìm thấy tài khoản.</div></div>
+    return;
+}
+
+<div class="account-page">
+    @await Html.PartialAsync("_AccountSidebar")
+
+    <main class="setting-content">
+        <div class="breadcrumb">TÀI KHOẢN › CÀI ĐẶT</div>
+        <h1>Cài đặt tài khoản</h1>
+        <p class="desc">Chỉnh sửa thông tin cá nhân và mật khẩu đăng nhập.</p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="success">@TempData["Success"]</div>
+        }
+
+        <form method="post" action="/Account/PersonalInfo" class="profile-card">
+            <div class="profile-grid">
+                <div class="form-group">
+                    <label>HỌ VÀ TÊN</label>
+                    <input name="FullName" value="@Model.FullName" required />
+                </div>
+                <div class="form-group">
+                    <label>SỐ ĐIỆN THOẠI</label>
+                    <input name="Phone" value="@Model.Phone" />
+                </div>
+                <div class="form-group">
+                    <label>NGÀY SINH</label>
+                    <input type="date" name="BirthDate" value="@(Model.BirthDate?.ToString("yyyy-MM-dd"))" />
+                </div>
+                <div class="form-group">
+                    <label>GIỚI TÍNH</label>
+                    <select name="Gender">
+                        <option value="">Chọn giới tính</option>
+                        <option value="Nam" selected="@(Model.Gender == "Nam")">Nam</option>
+                        <option value="Nữ" selected="@(Model.Gender == "Nữ")">Nữ</option>
+                        <option value="Khác" selected="@(Model.Gender == "Khác")">Khác</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>MẬT KHẨU MỚI</label>
+                    <input type="password" name="Password" placeholder="Bỏ trống nếu không đổi mật khẩu" />
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit">LƯU THAY ĐỔI</button>
+                <a href="/Account/Profile">HỦY</a>
+            </div>
+        </form>
+    </main>
+</div>

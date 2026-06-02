@@ -1,0 +1,74 @@
+@inject WebMyPham.Models.AppDbContext _context
+
+@{
+    var siteSetting = _context.SiteSettings.FirstOrDefault();
+    var logoUrl = siteSetting?.LogoUrl ?? "";
+    var storeName = siteSetting?.StoreName ?? "Skince";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="/css/admin.css" />
+    @RenderSection("Styles", required: false)
+</head>
+
+<body class="admin-body">
+
+    <aside class="admin-sidebar">
+
+        <div class="admin-logo">
+            @if (!string.IsNullOrEmpty(logoUrl))
+            {
+                <img src="@logoUrl" style="height:50px;object-fit:contain;" />
+            }
+            else
+            {
+                <h1>@storeName</h1>
+            }
+
+            <p>Management Portal</p>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="/Admin/Dashboard" class="@(ViewData["Active"]?.ToString() == "Dashboard" ? "active" : "")">▦ Tổng quan</a>
+            <a href="/Admin/Orders" class="@(ViewData["Active"]?.ToString() == "Orders" ? "active" : "")">🛒 Đơn hàng</a>
+            <a href="/Admin/Products" class="@(ViewData["Active"]?.ToString() == "Products" ? "active" : "")">▣ Sản phẩm</a>
+            <a href="/Admin/Users" class="@(ViewData["Active"]?.ToString() == "Users" ? "active" : "")">👥 Khách hàng</a>
+            <a href="/Admin/Settings" class="@(ViewData["Active"]?.ToString() == "Settings" ? "active" : "")">⚙️ Cài đặt</a>
+        </nav>
+
+        <div class="admin-profile">
+
+            <a href="/Account/Logout" style="text-decoration:none;color:inherit;">
+                <div>
+                    <b>Quay về trang đăng nhập</b>
+                </div>
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-header">
+            <form method="get" action="/Admin/Search" class="admin-search">
+                <input name="keyword" placeholder="Tìm kiếm hệ thống..." />
+            </form>
+
+            <div class="admin-header-icons">
+                🔔 ☀️ ❔ VN⌄
+            </div>
+        </header>
+
+        <section class="admin-content" id="ajax-page" data-ajax-container="true">
+            @RenderBody()
+        </section>
+
+    </main>
+
+    <script src="~/js/ajax-navigation.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

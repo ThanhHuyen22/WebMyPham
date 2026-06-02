@@ -1,0 +1,45 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model WebMyPham.Models.Brand
+
+@{
+    ViewData["Title"] = "Thêm thương hiệu";
+    ViewData["Active"] = "Products";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/admin-brand-form.css" asp-append-version="true" />
+}
+
+<form method="post" action="/Admin/CreateBrand" class="brand-admin-page">
+    <div class="brand-head">
+        <div>
+            <p>SẢN PHẨM / THƯƠNG HIỆU / THÊM MỚI</p>
+            <h1>Thêm thương hiệu</h1>
+        </div>
+        <div class="brand-actions">
+            <a href="/Admin/Products">Hủy bỏ</a>
+            <button type="submit">Lưu thương hiệu</button>
+        </div>
+    </div>
+
+    <div class="brand-form-grid">
+        <section class="brand-form-card">
+            <h2>Thông tin cơ bản</h2>
+            <label>Tên thương hiệu *</label>
+            <input asp-for="Name" placeholder="Ví dụ: La Roche-Posay" required />
+
+            <label>Website chính thức</label>
+            <input asp-for="Website" placeholder="https://brand-website.com" />
+
+            <label>Mô tả thương hiệu</label>
+            <textarea asp-for="Description" placeholder="Mô tả về lịch sử, triết lý và các dòng sản phẩm chủ đạo..."></textarea>
+        </section>
+
+        <aside class="brand-form-card note-card">
+            <h2>Ghi chú quản trị</h2>
+            <textarea asp-for="AdminNote" placeholder="Nhập ghi chú chỉ admin mới có thể xem..."></textarea>
+            <div class="tip-box"><b>💡 Mẹo:</b><p>Nên đặt tên thương hiệu rõ ràng để lọc sản phẩm dễ hơn trong trang quản trị.</p></div>
+        </aside>
+    </div>
+</form>

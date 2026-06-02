@@ -1,0 +1,24 @@
+﻿@{ ViewData["Title"]="Cấu hình Thanh toán"; ViewData["Active"]="Settings"; Layout="~/Views/Shared/_AdminLayout.cshtml"; }
+<link rel="stylesheet" href="/css/admin-settings-advanced.css" />
+<div class="admin-settings-page">
+@if (TempData["Success"] != null) { <div class="setting-success">@TempData["Success"]</div> }
+<div class="admin-settings-head"><div><h1>Cấu hình Thanh toán</h1><p>Quản lý các phương thức thanh toán và tích hợp cổng thanh toán an toàn cho khách hàng.</p></div></div>
+<div class="settings-shell">
+<div class="settings-left">
+    <input class="settings-search" placeholder="Tìm cài đặt..." />
+    <a class="settings-menu-link " href="/Admin/Settings"><span class="icon">▣</span><div><h3>Cài đặt chung</h3><p>Tên, Logo, Thông tin liên hệ</p></div></a>
+    <a class="settings-menu-link active" href="/Admin/SettingsPayment"><span class="icon">💳</span><div><h3>Thanh toán</h3><p>Cấu hình cổng thanh toán</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsShipping"><span class="icon">🚚</span><div><h3>Vận chuyển</h3><p>Đơn vị vận chuyển, phí ship</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsSeo"><span class="icon">⌕</span><div><h3>Tối ưu hóa SEO</h3><p>Metadata, keywords, Google preview</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPolicy"><span class="icon">⚖</span><div><h3>Chính sách & Pháp lý</h3><p>Điều khoản, bảo mật, hoàn tiền</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPermissions"><span class="icon">👥</span><div><h3>Tài khoản & Phân quyền</h3><p>Nhân viên, cấp quyền truy cập</p></div></a>
+</div>
+<form method="post" action="/Admin/SavePaymentSettings" class="settings-grid">
+    <div>
+        <div class="payment-card"><h2>Cổng thanh toán MoMo <input type="checkbox" name="momoEnabled" @(ViewBag.MomoEnabled == "true" ? "checked" : "") /></h2><div class="form-row"><label>Partner Code</label><input name="partnerCode" value="@ViewBag.PartnerCode" /></div><div class="form-row"><label>Access Key</label><input name="accessKey" value="@ViewBag.AccessKey" /></div><div class="form-row"><label>Secret Key</label><input name="secretKey" value="@ViewBag.SecretKey" /></div></div>
+        <div class="payment-card"><h2>Chuyển khoản</h2><div class="form-row"><label>Ngân hàng</label><input name="bankName" value="@ViewBag.BankName" /></div><div class="form-row"><label>Số tài khoản</label><input name="bankNumber" value="@ViewBag.BankNumber" /></div><div class="form-row"><label>Chủ tài khoản</label><input name="bankOwner" value="@ViewBag.BankOwner" /></div></div>
+    </div>
+    <aside><div class="payment-card"><h2>COD</h2><p>Thanh toán khi nhận hàng. Áp dụng cho đơn hàng dưới 5.000.000đ.</p><b>Trạng thái: Tất kích hoạt</b></div><div class="payment-card black-card"><p>“Việc cung cấp đa dạng phương thức thanh toán giúp tăng tỷ lệ chuyển đổi giỏ hàng.”</p></div><button class="btn-black" type="submit">Lưu tất cả thiết lập</button></aside>
+</form>
+</div>
+</div>

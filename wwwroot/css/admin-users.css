@@ -1,0 +1,241 @@
+﻿body {
+    margin: 0;
+    background: #f7f7f7;
+    font-family: Arial, sans-serif;
+    color: #111;
+}
+
+.admin-page {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: #fff;
+    border-right: 1px solid #ccc;
+    padding: 30px 18px;
+    position: fixed;
+    height: 100vh;
+}
+
+    .sidebar h1 {
+        font-size: 30px;
+        margin: 0;
+    }
+
+    .sidebar p {
+        letter-spacing: 3px;
+        font-size: 13px;
+        margin-bottom: 50px;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        text-decoration: none;
+        color: #222;
+        font-size: 18px;
+    }
+
+        .sidebar a.active {
+            background: #ffe2b3;
+            border-radius: 5px;
+            color: #6b4b22;
+        }
+
+.admin-user {
+    position: absolute;
+    bottom: 35px;
+    left: 18px;
+    right: 18px;
+    border-top: 1px solid #ccc;
+    padding-top: 20px;
+}
+
+    .admin-user span {
+        display: block;
+        color: #777;
+        font-size: 13px;
+    }
+
+.content {
+    margin-left: 296px;
+    flex: 1;
+}
+
+.topbar {
+    height: 70px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 0 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .topbar input {
+        width: 520px;
+        padding: 15px 22px;
+        border: none;
+        border-bottom: 1px solid #aaa;
+        background: transparent;
+        font-size: 16px;
+    }
+
+.customer-header {
+    padding: 60px 70px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .customer-header h1 {
+        font-size: 54px;
+        margin: 0 0 18px;
+    }
+
+    .customer-header p {
+        max-width: 620px;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+    }
+
+.btn-black {
+    background: #000;
+    color: #fff;
+    padding: 18px 32px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: 12px;
+}
+
+.customer-summary {
+    margin: 0 70px 50px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+}
+
+    .customer-summary > div {
+        background: #fff;
+        border: 1px solid #ccc;
+        padding: 34px;
+    }
+
+    .customer-summary span {
+        display: block;
+        text-transform: uppercase;
+        color: #555;
+        font-size: 13px;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+    }
+
+    .customer-summary b {
+        font-size: 34px;
+    }
+
+.quick-filter {
+    background: #f7ecdc !important;
+}
+
+    .quick-filter p {
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #8a6a43;
+        margin-bottom: 22px;
+    }
+
+    .quick-filter a {
+        display: inline-block;
+        margin-right: 8px;
+        padding: 12px 18px;
+        border: 1px solid #bbb;
+        border-radius: 5px;
+        background: white;
+        color: #111;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+.customer-table {
+    width: calc(100% - 140px);
+    margin: 0 70px 70px;
+    border-collapse: collapse;
+    background: white;
+    border: 1px solid #ccc;
+}
+
+    .customer-table th {
+        text-align: left;
+        padding: 24px 28px;
+        background: #f2f2f2;
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .customer-table td {
+        padding: 26px 28px;
+        border-top: 1px solid #ddd;
+        font-size: 16px;
+    }
+
+.customer-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    background: #000;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.rank {
+    display: inline-block;
+    margin-top: 8px;
+    background: #fff3d8;
+    color: #a26b00;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.status {
+    padding: 12px 18px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+    .status.active {
+        background: #e8fff0;
+        color: #15803d;
+    }
+
+    .status.locked {
+        background: #ffe0e0;
+        color: #dc2626;
+    }
+
+.actions a {
+    display: inline-block;
+    margin-right: 10px;
+    color: #111;
+    font-weight: bold;
+    text-decoration: none;
+}

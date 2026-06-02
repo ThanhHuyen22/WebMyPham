@@ -1,0 +1,40 @@
+@model List<WebMyPham.Models.Product>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Kết quả tìm kiếm";
+    ViewData["Active"] = "Products";
+}
+
+<div class="admin-page-head">
+    <div>
+        <p>TÌM KIẾM</p>
+        <h1>Kết quả tìm kiếm</h1>
+    </div>
+    <a href="/Admin/Products" class="btn-black">Quay lại sản phẩm</a>
+</div>
+
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>Ảnh</th>
+            <th>Sản phẩm</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Tồn kho</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td><img src="@item.ImageUrl" style="width:48px;height:48px;object-fit:cover;border-radius:10px" /></td>
+            <td>@item.Name</td>
+            <td>@item.Category</td>
+            <td>@item.Price.ToString("N0") đ</td>
+            <td>@item.Stock</td>
+            <td><a href="/Admin/EditProduct/@item.Id">Sửa</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

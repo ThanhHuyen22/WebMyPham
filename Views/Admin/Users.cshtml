@@ -1,0 +1,113 @@
+@model List<WebMyPham.Models.User>
+
+@{
+    ViewData["Title"] = "Quản lý khách hàng";
+    ViewData["Active"] = "Users";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+        <section class="customer-header">
+            <div>
+                <h1>Quản lý Khách hàng</h1>
+ 
+                <p>Danh sách chi tiết những người đã tin tưởng lựa chọn sản phẩm của cửa hàng.</p>
+            </div>
+
+            <a href="/Admin/CreateUser" class="btn-black">+ Thêm khách hàng</a>
+        </section>
+
+        <div class="customer-summary">
+            <div>
+                <span>Tổng số khách</span>
+                <b>@ViewBag.TotalUsers</b>
+            </div>
+
+            <div>
+                <span>Đang hoạt động</span>
+                <b>@ViewBag.ActiveUsers</b>
+            </div>
+
+            <div>
+                <span>Khách hàng mới</span>
+                <b>@ViewBag.NewUsers</b>
+            </div>
+
+            <div class="quick-filter">
+                <p>Bộ lọc nhanh</p>
+                <a href="/Admin/Users?type=vip">VIP</a>
+                <a href="/Admin/Users?type=new">Mới</a>
+                <a href="/Admin/Users?type=locked">Đã khóa</a>
+            </div>
+        </div>
+
+        <table class="customer-table">
+            <thead>
+                <tr>
+                    <th>Mã KH</th>
+                    <th>Khách hàng</th>
+                    <th>Liên hệ</th>
+                    <th>Tổng chi tiêu</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            @foreach (var item in Model)
+            {
+                var isLocked = item.Role == "Locked";
+                var rank = item.Points >= 1000 ? "VIP" : item.Points >= 500 ? "Vàng" : "Mới";
+
+                <tr>
+                    <td>#SKC-@item.Id.ToString("0000")</td>
+
+                    <td>
+                        <div class="customer-info">
+                            <div class="avatar">@item.FullName.Substring(0, 1)</div>
+                            <div>
+                                <b>@item.FullName</b>
+                                <span class="rank">@rank</span>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        @item.Email<br />
+                        <small>@item.Phone</small>
+                    </td>
+
+                    <td>
+                        <b>@item.Points.ToString("N0") điểm</b>
+                    </td>
+
+                    <td>
+                        @if (isLocked)
+                        {
+                            <span class="status locked">Đã khóa</span>
+                        }
+                        else
+                        {
+                            <span class="status active">Hoạt động</span>
+                        }
+                    </td>
+
+                    <td class="actions">
+                        @if (isLocked)
+                        {
+                            <a href="/Admin/UnlockUser/@item.Id">Mở khóa</a>
+                        }
+                        else
+                        {
+                            <a href="/Admin/LockUser/@item.Id">Khóa</a>
+                        }
+
+                        <a onclick="return confirm('Bạn có chắc muốn xóa khách hàng này không?')"
+                           href="/Admin/DeleteUser/@item.Id">
+                            Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+

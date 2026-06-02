@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = null;
+}
+
+<link rel="stylesheet" href="/css/login.css" />
+
+<div class="login-page">
+
+    <form method="post" action="/Account/Login" class="login-box">
+
+        <h1>Chào mừng trở lại</h1>
+
+        <p class="login-subtitle">
+            Vui lòng đăng nhập để tiếp tục hành trình chăm sóc da của bạn.
+        </p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="login-error">@ViewBag.Error</div>
+        }
+
+        <div class="form-group">
+            <label>EMAIL</label>
+            <input type="email"
+                   name="email"
+                   placeholder="example@skince.com"
+                   required />
+        </div>
+
+        <div class="form-group password-group">
+            <div class="password-label">
+                <label>MẬT KHẨU</label>
+                <a href="/Account/ForgotPassword">Quên mật khẩu?</a>
+            </div>
+
+            <div class="password-input">
+                <input type="password"
+                       name="password"
+                       id="passwordInput"
+                       placeholder="••••••••"
+                       required />
+
+                <button type="button" onclick="togglePassword()">👁</button>
+            </div>
+        </div>
+
+        <button type="submit" class="login-btn">
+            ĐĂNG NHẬP
+        </button>
+
+        <div class="login-divider">
+            <span></span>
+            <b>HOẶC ĐĂNG NHẬP BẰNG</b>
+            <span></span>
+        </div>
+
+        <div class="social-login">
+            <button type="button">✉ GOOGLE</button>
+            <button type="button">♛ FACEBOOK</button>
+        </div>
+
+        <div class="register-link">
+            Chưa có tài khoản?
+            <a href="/Account/Register">Tạo tài khoản mới</a>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    function togglePassword() {
+        const input = document.getElementById("passwordInput");
+        input.type = input.type === "password" ? "text" : "password";
+    }
+</script>

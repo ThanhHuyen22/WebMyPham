@@ -1,0 +1,128 @@
+﻿.create-user-page {
+    color: #111;
+}
+
+.user-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 45px;
+}
+
+    .user-form-header p {
+        font-size: 12px;
+        letter-spacing: 3px;
+        font-weight: 800;
+    }
+
+    .user-form-header h1 {
+        font-size: 30px;
+        margin: 10px 0 0;
+    }
+
+.btn-save,
+.btn-cancel {
+    padding: 15px 34px;
+    text-decoration: none;
+    font-weight: 800;
+    border: none;
+}
+
+.btn-save {
+    background: #000;
+    color: #fff;
+}
+
+.btn-cancel {
+    color: #111;
+    margin-right: 20px;
+}
+
+.user-form-layout {
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 28px;
+}
+
+.user-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 34px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.03);
+}
+
+    .user-card h2 {
+        font-size: 22px;
+        margin: 0 0 28px;
+        text-transform: uppercase;
+    }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+    .form-grid.three {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+.user-card label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.user-card input,
+.user-card select,
+.user-card textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    background: #fff;
+    font-size: 15px;
+}
+
+.user-card textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.gender-list {
+    display: flex;
+    gap: 28px;
+    margin-top: 15px;
+}
+
+    .gender-list label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+.note-text {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+@media(max-width:900px) {
+    .user-form-layout,
+    .form-grid,
+    .form-grid.three {
+        grid-template-columns: 1fr;
+    }
+
+    .user-form-header {
+        display: block;
+    }
+}

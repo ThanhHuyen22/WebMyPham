@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Tối ưu hóa SEO"; ViewData["Active"] = "Settings"; Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<link rel="stylesheet" href="/css/admin-settings-advanced.css" />
+<div class="admin-settings-page">
+@if (TempData["Success"] != null) { <div class="setting-success">@TempData["Success"]</div> }
+<div class="admin-settings-head"><div><h1>Tối ưu hóa SEO</h1><p>Cấu hình cách cửa hàng xuất hiện trên các công cụ tìm kiếm và tăng khả năng tiếp cận khách hàng tự nhiên.</p></div></div>
+<div class="settings-shell">
+<div class="settings-left">
+    <input class="settings-search" placeholder="Tìm cài đặt..." />
+    <a class="settings-menu-link " href="/Admin/Settings"><span class="icon">▣</span><div><h3>Cài đặt chung</h3><p>Tên, Logo, Thông tin liên hệ</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPayment"><span class="icon">💳</span><div><h3>Thanh toán</h3><p>Cấu hình cổng thanh toán</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsShipping"><span class="icon">🚚</span><div><h3>Vận chuyển</h3><p>Đơn vị vận chuyển, phí ship</p></div></a>
+    <a class="settings-menu-link active" href="/Admin/SettingsSeo"><span class="icon">⌕</span><div><h3>Tối ưu hóa SEO</h3><p>Metadata, keywords, Google preview</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPolicy"><span class="icon">⚖</span><div><h3>Chính sách & Pháp lý</h3><p>Điều khoản, bảo mật, hoàn tiền</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPermissions"><span class="icon">👥</span><div><h3>Tài khoản & Phân quyền</h3><p>Nhân viên, cấp quyền truy cập</p></div></a>
+</div>
+<div class="settings-grid">
+    <form method="post" action="/Admin/SaveSeoSettings" class="settings-card">
+        <h2>Trang chủ</h2>
+        <div class="form-row"><label>Meta Title</label><input id="metaTitle" name="metaTitle" value="@ViewBag.MetaTitle" maxlength="80" /></div>
+        <div class="form-row"><label>Meta Description</label><textarea id="metaDescription" name="metaDescription" maxlength="220">@ViewBag.MetaDescription</textarea></div>
+        <div class="form-row"><label>Từ khóa chính</label><input name="keywords" value="@ViewBag.Keywords" /></div>
+        <button class="btn-black" type="submit">Lưu thay đổi</button>
+    </form>
+    <aside class="settings-card">
+        <h2>☷ Xem trước Google</h2>
+        <div class="seo-preview"><div class="seo-url">skince.com › collections › skincare</div><div class="seo-title-preview" id="titlePreview">@ViewBag.MetaTitle</div><div class="seo-desc-preview" id="descPreview">@ViewBag.MetaDescription</div></div>
+        <h3 style="margin-top:32px">Mẹo tối ưu</h3><p>✅ Đặt từ khóa chính ở đầu Meta Title.</p><p>✅ Mô tả nên ngắn gọn và hấp dẫn để tăng tỷ lệ nhấp.</p>
+    </aside>
+</div>
+</div>
+</div>
+<script>
+const mt=document.getElementById('metaTitle'), md=document.getElementById('metaDescription');
+if(mt) mt.addEventListener('input',()=>document.getElementById('titlePreview').innerText=mt.value);
+if(md) md.addEventListener('input',()=>document.getElementById('descPreview').innerText=md.value);
+</script>

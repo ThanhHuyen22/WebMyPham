@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "Xác thực tài khoản";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Xác thực tài khoản</title>
+    <link rel="stylesheet" href="/css/verify-otp.css?v=1" />
+</head>
+<body>
+
+    <header class="verify-header">
+        <a href="/" class="logo">Skince</a>
+
+        <nav>
+            <a href="/Product">Sản phẩm</a>
+            <a href="#">Bộ sưu tập</a>
+            <a href="#">Về chúng tôi</a>
+            <a href="#">Blog</a>
+        </nav>
+
+        <div class="icons">
+            <a href="/Cart">▢</a>
+            <a href="/Account/Login">♙</a>
+        </div>
+    </header>
+
+    <main class="verify-main">
+
+        <div class="verify-icon">🛡</div>
+
+        <h1>Xác thực tài khoản</h1>
+
+        <p>
+            Vui lòng nhập mã xác thực gồm 6 chữ số<br />
+            đã được gửi đến email của bạn.
+        </p>
+
+        <form method="post" action="/Account/VerifyOtp" class="otp-form">
+
+            <div class="otp-box">
+                <input maxlength="1" name="d1" />
+                <input maxlength="1" name="d2" />
+                <input maxlength="1" name="d3" />
+                <input maxlength="1" name="d4" />
+                <input maxlength="1" name="d5" />
+                <input maxlength="1" name="d6" />
+            </div>
+
+            <button type="submit">XÁC NHẬN</button>
+
+        </form>
+
+        <div class="resend">
+            KHÔNG NHẬN ĐƯỢC MÃ?
+            <a href="/Account/ResendOtp">GỬI LẠI SAU (56S)</a>
+        </div>
+
+    </main>
+
+    <footer class="verify-footer">
+        <div>
+            <h2>Skince</h2>
+            <p>© 2024 SKINCE. BẢN QUYỀN ĐƯỢC BẢO HỘ.</p>
+        </div>
+
+        <nav>
+            <a href="#">CHÍNH SÁCH BẢO MẬT</a>
+            <a href="#">ĐIỀU KHOẢN SỬ DỤNG</a>
+            <a href="#">LIÊN HỆ</a>
+            <a href="#">HỆ THỐNG CỬA HÀNG</a>
+        </nav>
+    </footer>
+
+    <script>
+        const inputs = document.querySelectorAll(".otp-box input");
+
+        inputs.forEach((input, index) => {
+            input.addEventListener("input", () => {
+                input.value = input.value.replace(/[^0-9]/g, "");
+
+                if (input.value && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Backspace" && !input.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

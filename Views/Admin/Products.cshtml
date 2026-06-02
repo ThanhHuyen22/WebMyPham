@@ -1,0 +1,117 @@
+@model List<WebMyPham.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    ViewData["Active"] = "Products";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int totalItems = ViewBag.TotalItems ?? Model.Count;
+    string keyword = ViewBag.Keyword as string ?? "";
+    string category = ViewBag.Category as string ?? "";
+    string sort = ViewBag.Sort as string ?? "";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/admin-products.css" asp-append-version="true" />
+}
+
+<section class="product-header">
+    <div>
+        <h1>Quản lý Sản phẩm</h1>
+        <p>Quản lý kho hàng, cập nhật thông tin và theo dõi tình trạng các dòng sản phẩm.</p>
+    </div>
+
+    <div class="admin-action-buttons">
+        <a href="/Admin/CreateProduct" class="btn-add-product">+ THÊM SẢN PHẨM MỚI</a>
+        <a href="/Admin/CreateCategory" class="btn-add-outline">+ THÊM DANH MỤC</a>
+        <a href="/Admin/CreateBrand" class="btn-add-outline">+ THÊM THƯƠNG HIỆU</a>
+    </div>
+</section>
+
+@if (TempData["Success"] != null)
+{
+    <div class="admin-alert success">@TempData["Success"]</div>
+}
+
+<form class="product-filter-bar" method="get" action="/Admin/Products">
+    <input name="keyword" value="@keyword" placeholder="Tìm sản phẩm theo tên..." />
+    <select name="category">
+        <option value="">Tất cả danh mục</option>
+        <option value="Serum" selected="@(category == "Serum")">Serum & Ampoule</option>
+        <option value="Kem dưỡng" selected="@(category == "Kem dưỡng")">Kem dưỡng</option>
+        <option value="Làm sạch" selected="@(category == "Làm sạch")">Làm sạch</option>
+        <option value="Chống nắng" selected="@(category == "Chống nắng")">Chống nắng</option>
+    </select>
+    <select name="sort">
+        <option value="" selected="@(sort == "")">Mới nhất</option>
+        <option value="price_asc" selected="@(sort == "price_asc")">Giá tăng dần</option>
+        <option value="price_desc" selected="@(sort == "price_desc")">Giá giảm dần</option>
+        <option value="stock_asc" selected="@(sort == "stock_asc")">Tồn kho thấp</option>
+    </select>
+    <button type="submit">Lọc</button>
+    <a href="/Admin/Products">Xóa lọc</a>
+</form>
+
+<div class="tabs">
+    <a class="@(string.IsNullOrEmpty(category) ? "active" : "")" href="/Admin/Products">Tất cả (@totalItems)</a>
+    <a class="@(category == "Serum" ? "active" : "")" href="/Admin/Products?category=Serum">Serum & Ampoule</a>
+    <a class="@(category == "Kem dưỡng" ? "active" : "")" href="/Admin/Products?category=Kem%20dưỡng">Kem dưỡng</a>
+    <a class="@(category == "Làm sạch" ? "active" : "")" href="/Admin/Products?category=Làm%20sạch">Làm sạch</a>
+    <a class="@(category == "Chống nắng" ? "active" : "")" href="/Admin/Products?category=Chống%20nắng">Chống nắng</a>
+</div>
+
+<table class="product-table">
+    <thead>
+        <tr>
+            <th>Hình ảnh</th>
+            <th>Tên sản phẩm</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Tồn kho</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var stock = item.Stock;
+            var status = stock <= 0 ? "Hết hàng" : stock <= 10 ? "Sắp hết hàng" : "Còn hàng";
+            var statusClass = stock <= 0 ? "gray" : stock <= 10 ? "orange" : "green";
+
+            <tr>
+                <td><img class="product-img" src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/products/serum1.webp" : item.ImageUrl)" onerror="this.src='/images/products/serum1.webp'" /></td>
+                <td>
+                    <b>@item.Name</b>
+                    <small>@item.Brand</small>
+                    <small>SKU: SK-@item.Id.ToString("000")</small>
+                </td>
+                <td><span class="tag">@item.Category</span></td>
+                <td>@item.Price.ToString("N0")đ</td>
+                <td>
+                    <b class="stock @statusClass">@stock</b>
+                    <div class="stock-line"><span style="width:@Math.Min(stock, 100)%"></span></div>
+                </td>
+                <td><span class="status @statusClass"></span>@status</td>
+                <td>
+                    <a href="/Admin/EditProduct/@item.Id">✏️</a>
+                    <a href="/Admin/DeleteProduct/@item.Id" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này không?')">🗑</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (totalPages > 1)
+{
+    <div class="admin-pagination">
+        <a class="@(currentPage == 1 ? "disabled" : "")" href="/Admin/Products?page=@(currentPage - 1)&keyword=@keyword&category=@category&sort=@sort">‹ Trước</a>
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            <a class="@(i == currentPage ? "active" : "")" href="/Admin/Products?page=@i&keyword=@keyword&category=@category&sort=@sort">@i</a>
+        }
+        <a class="@(currentPage == totalPages ? "disabled" : "")" href="/Admin/Products?page=@(currentPage + 1)&keyword=@keyword&category=@category&sort=@sort">Sau ›</a>
+    </div>
+}

@@ -1,0 +1,140 @@
+@model List<WebMyPham.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    decimal subtotal = Model.Where(x => x.IsSelected).Sum(x => x.Price * x.Quantity);
+}
+
+<div class="cart-page">
+
+    <div class="cart-breadcrumb">
+        <a href="/">Trang chủ</a> › <b>Giỏ hàng</b>
+    </div>
+
+    <h1>Giỏ hàng của bạn</h1>
+    <p>Bạn có <b>@Model.Count</b> sản phẩm trong danh sách mua sắm.</p>
+
+    <div class="cart-layout">
+
+        <div class="cart-left">
+
+            <div class="cart-head">
+                <span>
+                    <form method="post" action="/Cart/SelectAll">
+                        <input type="checkbox"
+                               onchange="this.form.submit()"
+                               @(Model.Any() && Model.All(x => x.IsSelected) ? "checked" : "") />
+                        CHỌN TẤT CẢ
+                    </form>
+                </span>
+                <span>SẢN PHẨM</span>
+                <span>GIÁ</span>
+                <span>SỐ LƯỢNG</span>
+                <span>TỔNG CỘNG</span>
+            </div>
+
+            @foreach (var item in Model)
+            {
+                <div class="cart-item">
+
+                    <form class="cart-check" method="post" action="/Cart/ToggleSelect/@item.Id">
+                        <input type="checkbox"
+                               onchange="this.form.submit()"
+                               @(item.IsSelected ? "checked" : "") />
+                    </form>
+
+                    <div class="cart-product">
+                        <img src="@item.ImageUrl" alt="@item.ProductName" />
+
+                        <div>
+                            <h3>@item.ProductName</h3>
+                            <p>Dung tích: @item.Volume</p>
+
+                            <a class="remove-btn"
+                               href="/Cart/Remove/@item.Id"
+                               onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này không?')">
+                                × XÓA SẢN PHẨM
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="cart-price">
+                        @item.Price.ToString("N0")đ
+                    </div>
+
+                    <div class="qty-box">
+                        <a href="/Cart/Decrease/@item.Id">-</a>
+                        <span>@item.Quantity</span>
+                        <a href="/Cart/Increase/@item.Id">+</a>
+                    </div>
+
+                    <div class="cart-total">
+                        @((item.Price * item.Quantity).ToString("N0"))đ
+                    </div>
+
+                </div>
+            }
+
+            <a href="/Product" class="continue-shopping">
+                ← TIẾP TỤC MUA HÀNG
+            </a>
+
+        </div>
+
+        <div class="cart-summary">
+
+            <h2>Tóm tắt đơn hàng</h2>
+
+            <div class="summary-line">
+                <span>Tạm tính</span>
+                <b>@subtotal.ToString("N0")đ</b>
+            </div>
+
+            <div class="summary-line">
+                <span>Phí vận chuyển</span>
+                <i>Tính tại thanh toán</i>
+            </div>
+
+
+            <div class="summary-total">
+                <span>Tổng cộng</span>
+                <b>@subtotal.ToString("N0")đ</b>
+            </div>
+
+            <a href="/Checkout?selectedOnly=true" class="checkout-btn">
+                TIẾN HÀNH THANH TOÁN
+            </a>
+
+            <div class="payment-icons">
+                💵 💳 🏦
+            </div>
+
+        </div>
+        @{
+            var relatedProducts = ViewBag.RelatedProducts as List<WebMyPham.Models.Product>;
+        }
+
+        @if (relatedProducts != null && relatedProducts.Any())
+        {
+            <section class="cart-related">
+                <p>THÊM VÀO LIỆU TRÌNH</p>
+                <h2>Sản phẩm gợi ý</h2>
+
+                <div class="related-grid">
+                    @foreach (var product in relatedProducts)
+                    {
+                        <a href="/Product/Detail/@product.Id" class="related-card">
+                            <img src="@product.ImageUrl" alt="@product.Name" />
+
+                            <span>@product.Category</span>
+                            <h3>@product.Name</h3>
+                            <p>@product.Price.ToString("N0")đ</p>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+
+    </div>
+
+</div>

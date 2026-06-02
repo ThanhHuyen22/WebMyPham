@@ -1,0 +1,239 @@
+﻿.checkout-page {
+    padding: 70px 0 120px;
+}
+
+.checkout-title {
+    font-size: 46px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #111;
+}
+
+.checkout-desc {
+    color: #555;
+    margin-bottom: 45px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 55px;
+    align-items: start;
+}
+
+.checkout-section {
+    margin-bottom: 48px;
+}
+
+.checkout-section-title {
+    font-size: 24px;
+    font-weight: 800;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 25px;
+    color: #111;
+}
+
+.checkout-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.checkout-field {
+    margin-bottom: 22px;
+}
+
+    .checkout-field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        color: #555;
+    }
+
+.checkout-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #999;
+    background: #fafafa;
+    padding: 13px 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+    .checkout-input:focus {
+        border-bottom-color: #000;
+        background: #fff;
+    }
+
+.payment-card {
+    border: 1px solid #d6d6d6;
+    border-radius: 4px;
+    padding: 22px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    background: #fafafa;
+}
+
+.payment-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+    .payment-left input {
+        width: 17px;
+        height: 17px;
+        accent-color: #000;
+    }
+
+.payment-title {
+    font-weight: 800;
+    color: #222;
+}
+
+.payment-desc {
+    font-size: 14px;
+    color: #666;
+    margin-top: 3px;
+}
+
+.payment-detail {
+    display: none;
+    margin: -5px 0 16px;
+    padding: 18px 22px;
+    border: 1px dashed #ccc;
+    background: #fff;
+    line-height: 1.8;
+}
+
+.payment-detail-active {
+    display: block;
+}
+
+.payment-detail img {
+    margin-top: 12px;
+    border-radius: 12px;
+}
+
+.order-box {
+    border: 1px solid #e1e1e1;
+    border-radius: 10px;
+    background: #fafafa;
+    padding: 32px;
+    position: sticky;
+    top: 100px;
+}
+
+.order-title {
+    font-size: 23px;
+    font-weight: 800;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 25px;
+}
+
+.order-item {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.order-img {
+    width: 78px;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.order-name {
+    font-weight: 800;
+    color: #222;
+    margin-bottom: 4px;
+}
+
+.order-qty {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.order-price {
+    font-weight: 800;
+    color: #111;
+}
+
+.order-divider {
+    border-top: 1px solid #ddd;
+    margin: 28px 0 20px;
+}
+
+.order-line {
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+    margin: 16px 0;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 22px;
+    margin-top: 22px;
+    border-top: 1px solid #ddd;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+    .order-total strong {
+        font-size: 27px;
+    }
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 30px;
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+    .checkout-btn:hover {
+        background: #333;
+    }
+
+.checkout-note {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 11px;
+    color: #777;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1.6;
+}
+
+@media(max-width: 900px) {
+    .checkout-layout,
+    .checkout-row {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-title {
+        font-size: 38px;
+    }
+
+    .order-box {
+        position: static;
+    }
+}

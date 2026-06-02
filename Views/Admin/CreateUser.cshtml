@@ -1,0 +1,186 @@
+﻿@model WebMyPham.Models.User
+
+@{
+    ViewData["Title"] = "Thêm khách hàng mới";
+    ViewData["Active"] = "Users";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<link rel="stylesheet" href="/css/admin-create-user.css" />
+
+<form method="post" action="/Admin/CreateUser" class="create-user-page">
+
+    <div class="user-form-header">
+        <div>
+            <p>QUẢN LÝ › KHÁCH HÀNG › THÊM KHÁCH HÀNG MỚI</p>
+            <h1>Thêm khách hàng mới</h1>
+        </div>
+
+        <div>
+            <a href="/Admin/Users" class="btn-cancel">Hủy bỏ</a>
+            <button type="submit" class="btn-save">Lưu khách hàng</button>
+        </div>
+    </div>
+
+    <div class="user-form-layout">
+
+        <main>
+            <section class="user-card">
+                <h2>♙ Thông tin cá nhân</h2>
+
+                <div class="form-grid">
+                    <div>
+                        <label>Họ và tên</label>
+                        <input asp-for="FullName" placeholder="Nguyễn Văn A" required />
+                    </div>
+
+                    <div>
+                        <label>Số điện thoại</label>
+                        <input asp-for="Phone" placeholder="090 123 4567" />
+                    </div>
+
+                    <div>
+                        <label>Email</label>
+                        <input asp-for="Email" placeholder="customer@email.com" required />
+                    </div>
+
+                    <div>
+                        <label>Ngày sinh</label>
+                        <input asp-for="BirthDate" type="date" />
+                    </div>
+                </div>
+
+                <label>Giới tính</label>
+                <div class="gender-list">
+                    <label><input type="radio" name="Gender" value="Nam" /> Nam</label>
+                    <label><input type="radio" name="Gender" value="Nữ" /> Nữ</label>
+                    <label><input type="radio" name="Gender" value="Khác" /> Khác</label>
+                </div>
+            </section>
+
+            <section class="user-card">
+                <h2>⌖ Địa chỉ nhận hàng</h2>
+
+                <label>Địa chỉ</label>
+                <input asp-for="Address" placeholder="Số nhà, tên đường, tòa nhà..." />
+
+                <div class="form-grid three">
+                    <div>
+                        <label>Tỉnh / Thành phố</label>
+                        <select asp-for="City" id="provinceSelect" required>
+                            <option value="">Chọn Tỉnh/Thành</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Quận / Huyện</label>
+                        <select asp-for="District" id="districtSelect" required>
+                            <option value="">Chọn Quận/Huyện</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Phường / Xã</label>
+                        <select asp-for="Ward" id="wardSelect" required>
+                            <option value="">Chọn Phường/Xã</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <aside>
+            <section class="user-card">
+                <h2>☆ Phân hạng & Nhãn</h2>
+
+                <label>Phân hạng khách hàng</label>
+                <select asp-for="Rank">
+                    <option value="Mới">Mới</option>
+                    <option value="Bạc">Bạc</option>
+                    <option value="Vàng">Vàng</option>
+                    <option value="Kim cương">Kim cương</option>
+                    <option value="VIP">VIP</option>
+                </select>
+
+                <label>Thêm nhãn</label>
+                <input asp-for="Tags" placeholder="Ví dụ: Da nhạy cảm, VIP" />
+            </section>
+
+            <section class="user-card">
+                <h2>▧ Ghi chú nội bộ</h2>
+
+                <textarea asp-for="Note" placeholder="Nhập ghi chú bí mật về khách hàng này..."></textarea>
+
+                <p class="note-text">
+                    * Ghi chú này chỉ hiển thị cho đội ngũ quản trị.
+                </p>
+            </section>
+        </aside>
+
+    </div>
+</form>
+
+<script>
+    const provinceSelect = document.getElementById("provinceSelect");
+    const districtSelect = document.getElementById("districtSelect");
+    const wardSelect = document.getElementById("wardSelect");
+
+    async function loadProvinces() {
+        const res = await fetch("https://provinces.open-api.vn/api/p/");
+        const data = await res.json();
+
+        data.forEach(p => {
+            const option = document.createElement("option");
+            option.value = p.name;
+            option.textContent = p.name;
+            option.dataset.code = p.code;
+            provinceSelect.appendChild(option);
+        });
+    }
+
+    async function loadDistricts(provinceCode) {
+        districtSelect.innerHTML = '<option value="">Chọn Quận/Huyện</option>';
+        wardSelect.innerHTML = '<option value="">Chọn Phường/Xã</option>';
+
+        if (!provinceCode) return;
+
+        const res = await fetch(`https://provinces.open-api.vn/api/p/${provinceCode}?depth=2`);
+        const data = await res.json();
+
+        data.districts.forEach(d => {
+            const option = document.createElement("option");
+            option.value = d.name;
+            option.textContent = d.name;
+            option.dataset.code = d.code;
+            districtSelect.appendChild(option);
+        });
+    }
+
+    async function loadWards(districtCode) {
+        wardSelect.innerHTML = '<option value="">Chọn Phường/Xã</option>';
+
+        if (!districtCode) return;
+
+        const res = await fetch(`https://provinces.open-api.vn/api/d/${districtCode}?depth=2`);
+        const data = await res.json();
+
+        data.wards.forEach(w => {
+            const option = document.createElement("option");
+            option.value = w.name;
+            option.textContent = w.name;
+            wardSelect.appendChild(option);
+        });
+    }
+
+    provinceSelect.addEventListener("change", function () {
+        const code = this.options[this.selectedIndex].dataset.code;
+        loadDistricts(code);
+    });
+
+    districtSelect.addEventListener("change", function () {
+        const code = this.options[this.selectedIndex].dataset.code;
+        loadWards(code);
+    });
+
+    loadProvinces();
+</script>

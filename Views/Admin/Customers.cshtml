@@ -1,0 +1,49 @@
+﻿<tbody>
+
+    @foreach (var customer in Model)
+    {
+        <tr>
+
+            <td>
+                <strong>@customer.FullName</strong>
+            </td>
+
+            <td>
+                @customer.Email
+                <br />
+                @(customer.Phone ?? "Chưa cập nhật")
+            </td>
+
+            <td>
+                @(customer.TotalSpent >= 5000000 ? "VIP" : "MEMBER")
+            </td>
+
+            <td>
+                @customer.TotalSpent.ToString("N0")đ
+            </td>
+
+            <td>
+                @if (customer.LastOrder != null)
+                {
+                    @customer.LastOrder.OrderDate.ToString("dd/MM/yyyy")
+
+                    <br />
+
+                    @("#DB-" + customer.LastOrder.Id.ToString("0000"))
+                }
+                else
+                {
+                    <span>Chưa có đơn</span>
+                }
+            </td>
+
+            <td>
+                <span class="status-badge active">
+                    Hoạt động
+                </span>
+            </td>
+
+        </tr>
+    }
+
+</tbody>

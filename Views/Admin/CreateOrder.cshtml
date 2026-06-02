@@ -1,0 +1,175 @@
+﻿@{
+    ViewData["Title"] = "Tạo đơn hàng mới";
+    ViewData["Active"] = "Orders";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var products = ViewBag.Products as List<WebMyPham.Models.Product>;
+}
+
+<link rel="stylesheet" href="/css/admin-create-order.css" />
+
+<form method="post" action="/Admin/CreateOrder" class="create-order-page">
+
+    <div class="create-order-main">
+
+        <h1>Tạo đơn hàng mới</h1>
+
+        <div class="order-box">
+            <h2>Thông tin khách hàng</h2>
+
+            <div class="form-grid">
+                <input name="fullName" placeholder="Họ tên khách hàng" required />
+                <input name="userEmail" placeholder="Email khách hàng" required />
+                <input name="phone" placeholder="Số điện thoại" required />
+                <input name="address" placeholder="Địa chỉ giao hàng" required />
+                <select name="city" id="provinceSelect" required>
+                    <option value="">-- Chọn tỉnh/thành phố --</option>
+                </select>
+
+                <select name="ward" id="wardSelect" required>
+                    <option value="">-- Chọn xã/phường --</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="order-box">
+            <div class="box-title">
+                <h2>Danh sách sản phẩm</h2>
+                <button type="button" onclick="addProductRow()">+ Thêm sản phẩm</button>
+            </div>
+
+            <div id="productList">
+                <div class="product-row">
+                    <select name="productIds" onchange="updateTotal()" required>
+                        <option value="">-- Chọn sản phẩm --</option>
+                        @foreach (var p in products)
+                        {
+                            <option value="@p.Id" data-price="@p.Price">
+                                @p.Name - @p.Price.ToString("N0")đ
+                            </option>
+                        }
+                    </select>
+
+                    <input type="number" name="quantities" value="1" min="1" onchange="updateTotal()" />
+
+                    <button type="button" onclick="removeRow(this)">🗑</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <aside class="order-summary-admin">
+        <h2>Tóm tắt đơn hàng</h2>
+
+        <div class="summary-line">
+            <span>Tạm tính</span>
+            <b id="subtotalText">0đ</b>
+        </div>
+
+        <label>Phương thức thanh toán</label>
+        <select name="paymentMethod">
+            <option value="COD">Thanh toán khi nhận hàng</option>
+            <option value="BANK">Chuyển khoản ngân hàng</option>
+            <option value="MOMO">Ví MoMo</option>
+        </select>
+
+        <label>Ghi chú đơn hàng</label>
+        <textarea placeholder="Yêu cầu đặc biệt của khách..."></textarea>
+
+        <div class="summary-total">
+            <span>Tổng cộng</span>
+            <b id="totalText">0đ</b>
+        </div>
+
+        <button type="submit" class="confirm-btn">
+            XÁC NHẬN ĐƠN HÀNG
+        </button>
+    </aside>
+
+</form>
+
+<script>
+    function addProductRow() {
+        const firstRow = document.querySelector(".product-row");
+        const newRow = firstRow.cloneNode(true);
+
+        newRow.querySelector("select").value = "";
+        newRow.querySelector("input").value = 1;
+
+        document.getElementById("productList").appendChild(newRow);
+        updateTotal();
+    }
+
+    function removeRow(btn) {
+        const rows = document.querySelectorAll(".product-row");
+
+        if (rows.length > 1) {
+            btn.closest(".product-row").remove();
+        }
+
+        updateTotal();
+    }
+
+    function updateTotal() {
+        let total = 0;
+
+        document.querySelectorAll(".product-row").forEach(row => {
+            const select = row.querySelector("select");
+            const qty = parseInt(row.querySelector("input").value) || 1;
+            const price = parseFloat(select.options[select.selectedIndex]?.dataset.price || 0);
+
+            total += price * qty;
+        });
+
+        const text = total.toLocaleString("vi-VN") + "đ";
+
+        document.getElementById("subtotalText").innerText = text;
+        document.getElementById("totalText").innerText = text;
+    }
+
+        const provinceSelect = document.getElementById("provinceSelect");
+    const wardSelect = document.getElementById("wardSelect");
+
+    async function loadProvinces() {
+        const response = await fetch("https://provinces.open-api.vn/api/v2/p/");
+        const provinces = await response.json();
+
+        provinces.forEach(function (province) {
+            const option = document.createElement("option");
+
+            option.value = province.name;
+            option.textContent = province.name;
+            option.dataset.code = province.code;
+
+            provinceSelect.appendChild(option);
+        });
+    }
+
+    async function loadWards(provinceCode) {
+        wardSelect.innerHTML = '<option value="">-- Chọn xã/phường --</option>';
+
+        if (!provinceCode) return;
+
+        const response = await fetch(`https://provinces.open-api.vn/api/v2/p/${provinceCode}?depth=2`);
+        const province = await response.json();
+
+        province.wards.forEach(function (ward) {
+            const option = document.createElement("option");
+
+            option.value = ward.name;
+            option.textContent = ward.name;
+
+            wardSelect.appendChild(option);
+        });
+    }
+
+    provinceSelect.addEventListener("change", function () {
+        const selectedOption = provinceSelect.options[provinceSelect.selectedIndex];
+        const provinceCode = selectedOption.dataset.code;
+
+        loadWards(provinceCode);
+    });
+
+    loadProvinces();
+</script>

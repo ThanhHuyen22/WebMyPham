@@ -1,0 +1,56 @@
+﻿@model WebMyPham.Models.Order
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+    var details = ViewBag.Details as List<WebMyPham.Models.OrderDetail>;
+}
+
+<div style="max-width:900px;margin:40px auto;font-family:Arial">
+
+    <h2>Chi tiết đơn hàng #DB-@Model.Id.ToString("0000")</h2>
+
+    <p><b>Khách hàng:</b> @Model.FullName</p>
+    <p><b>Email:</b> @Model.UserEmail</p>
+    <p><b>Số điện thoại:</b> @Model.Phone</p>
+    <p><b>Địa chỉ:</b> @Model.Address, @Model.Ward, @Model.City</p>
+    <p><b>Thanh toán:</b> @Model.PaymentMethod</p>
+    <p><b>Trạng thái:</b> @Model.Status</p>
+    <p><b>Ngày đặt:</b> @Model.OrderDate.ToString("dd/MM/yyyy")</p>
+
+    <hr />
+
+    <h3>Sản phẩm đã mua</h3>
+
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Giá</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (details != null)
+            {
+                foreach (var item in details)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Price.ToString("N0")đ</td>
+                        <td>@((item.Price * item.Quantity).ToString("N0"))đ</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    <h3 style="text-align:right;margin-top:20px">
+        Tổng tiền: @Model.TotalAmount.ToString("N0")đ
+    </h3>
+
+    <a href="/Admin/Dashboard">← Quay lại Dashboard</a>
+
+</div>

@@ -1,0 +1,100 @@
+﻿@model WebMyPham.Models.Category
+
+@{
+    ViewData["Title"] = "Thêm danh mục";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin-category.css" asp-append-version="true" />
+}
+<form method="post" class="admin-category-page">
+
+    <div class="admin-page-head">
+        <div>
+            <p>Sản phẩm › Danh mục › Thêm danh mục mới</p>
+            <h1>Thêm danh mục</h1>
+            <span>Tạo một phân loại mới cho kho sản phẩm Skince.</span>
+        </div>
+
+        <div class="admin-head-actions">
+            <a href="/Admin/Products" class="btn-cancel">Hủy bỏ</a>
+            <button type="submit" class="btn-save">Lưu danh mục</button>
+        </div>
+    </div>
+
+    <div class="category-layout">
+
+        <div class="category-left">
+
+            <div class="admin-card">
+                <h2>Thông tin cơ bản</h2>
+
+                <label>Tên danh mục *</label>
+                <input asp-for="Name" placeholder="VD: Tinh chất phục hồi (Serums)" />
+
+                <div class="two-col">
+                    <div>
+                        <label>Danh mục cha</label>
+                        <input asp-for="ParentCategory" placeholder="Không có" />
+                    </div>
+
+                    <div>
+                        <label>Đường dẫn thân thiện (Slug)</label>
+                        <input asp-for="Slug" placeholder="vd: tinh-chat-phuc-hoi" />
+                    </div>
+                </div>
+
+                <label>Mô tả danh mục</label>
+                <textarea asp-for="Description" placeholder="Mô tả ngắn gọn về nhóm sản phẩm này..."></textarea>
+            </div>
+
+            <div class="admin-card">
+                <h2>Cài đặt hiển thị</h2>
+
+                <div class="setting-row">
+                    <div>
+                        <b>Hiển thị trên Menu</b>
+                        <p>Cho phép danh mục xuất hiện ở thanh điều hướng chính.</p>
+                    </div>
+                    <input asp-for="ShowOnMenu" type="checkbox" />
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <b>Trạng thái kích hoạt</b>
+                        <p>Bật để danh mục và sản phẩm liên quan có thể truy cập.</p>
+                    </div>
+                    <input asp-for="IsActive" type="checkbox" />
+                </div>
+            </div>
+
+        </div>
+
+        <div class="category-right">
+
+            <div class="admin-card">
+                <h2>Ảnh đại diện</h2>
+
+                <div class="upload-box">
+                    <span class="material-symbols-outlined">add_photo_alternate</span>
+                    <b>TẢI ẢNH LÊN</b>
+                    <small>Kích thước khuyến dùng: 800x800px</small>
+                </div>
+
+                <input asp-for="ImageUrl" placeholder="/images/categories/serum.jpg" />
+            </div>
+
+            <div class="admin-card">
+                <h2>Tối ưu SEO</h2>
+
+                <label>Thẻ tiêu đề</label>
+                <input asp-for="MetaTitle" placeholder="Tiêu đề trang kết quả tìm kiếm" />
+
+                <label>Từ khóa</label>
+                <input asp-for="Keywords" placeholder="kem chống nắng, serum, skince..." />
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

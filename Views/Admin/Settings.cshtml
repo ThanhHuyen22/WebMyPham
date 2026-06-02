@@ -1,0 +1,45 @@
+﻿@model WebMyPham.Models.SiteSetting
+@{
+    ViewData["Title"] = "Cài đặt hệ thống";
+    ViewData["Active"] = "Settings";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<link rel="stylesheet" href="/css/admin-settings-advanced.css" />
+
+<div class="admin-settings-page">
+    @if (TempData["Success"] != null) { <div class="setting-success">@TempData["Success"]</div> }
+    <div class="admin-settings-head">
+        <div>
+            <h1>Cài đặt hệ thống</h1>
+            <p>Quản lý toàn diện cấu hình cửa hàng, bảo mật và vận hành e-commerce.</p>
+        </div>
+    </div>
+    <div class="settings-shell">
+        <div class="settings-left">
+    <input class="settings-search" placeholder="Tìm cài đặt..." />
+    <a class="settings-menu-link active" href="/Admin/Settings"><span class="icon">▣</span><div><h3>Cài đặt chung</h3><p>Tên, Logo, Thông tin liên hệ</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPayment"><span class="icon">💳</span><div><h3>Thanh toán</h3><p>Cấu hình cổng thanh toán</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsShipping"><span class="icon">🚚</span><div><h3>Vận chuyển</h3><p>Đơn vị vận chuyển, phí ship</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsSeo"><span class="icon">⌕</span><div><h3>Tối ưu hóa SEO</h3><p>Metadata, keywords, Google preview</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPolicy"><span class="icon">⚖</span><div><h3>Chính sách & Pháp lý</h3><p>Điều khoản, bảo mật, hoàn tiền</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPermissions"><span class="icon">👥</span><div><h3>Tài khoản & Phân quyền</h3><p>Nhân viên, cấp quyền truy cập</p></div></a>
+</div>
+        <div class="settings-panel">
+            <h2>Cài đặt chung</h2>
+            <form method="post" action="/Admin/SaveSettings" enctype="multipart/form-data">
+                <div class="form-row">
+                    <label>Logo Cửa hàng</label>
+                    <div>
+                        @if (!string.IsNullOrEmpty(Model.LogoUrl)) { <img src="@Model.LogoUrl" style="width:120px;height:120px;object-fit:contain;border:1px solid #ccc;margin-bottom:12px" /> }
+                        <input type="file" name="LogoFile" accept="image/*" />
+                        <p style="color:#666">Khuyên dùng ảnh PNG hoặc SVG, dung lượng dưới 2MB.</p>
+                    </div>
+                </div>
+                <div class="form-row"><label>Tên Cửa hàng</label><input name="StoreName" value="@Model.StoreName" /></div>
+                <div class="form-row"><label>Email liên hệ</label><input name="Email" value="@Model.Email" /></div>
+                <div class="form-row"><label>Mô tả ngắn</label><textarea name="Description">@Model.Description</textarea></div>
+                <div class="settings-actions"><a href="/Admin/Dashboard">Hủy bỏ</a><button class="btn-black" type="submit">Lưu thay đổi</button></div>
+            </form>
+        </div>
+    </div>
+</div>

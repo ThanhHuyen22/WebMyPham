@@ -1,0 +1,222 @@
+﻿@model List<WebMyPham.Models.Product>
+
+@{
+    ViewData["Title"] = "Cửa hàng";
+
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+
+    string currentSort = ViewBag.Sort as string ?? "";
+    string skinType = ViewBag.SkinType as string ?? "";
+    string priceRange = ViewBag.PriceRange as string ?? "";
+    string brand = ViewBag.Brand as string ?? "";
+
+    int totalItems = ViewBag.TotalItems ?? (Model?.Count ?? 0);
+}
+
+<div class="shop-container">
+
+    <h1 class="shop-heading">Tất cả sản phẩm</h1>
+
+    <p class="shop-desc">
+        Khám phá bộ sưu tập chăm sóc da được tinh tuyển theo tiêu chuẩn khoa học,
+        mang lại vẻ đẹp thuần khiết và bền vững từ sâu bên trong.
+    </p>
+
+    <div class="shop-main">
+
+        <aside class="shop-sidebar">
+
+            <form method="get" action="/Product" id="filterForm">
+
+                <input type="hidden" name="sort" value="@currentSort" />
+
+                <h3>Loại da</h3>
+
+                <label>
+                    <input type="radio" name="skinType" value="Da khô"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(skinType == "Da khô" ? "checked" : "") />
+                    Da khô
+                </label>
+
+                <label>
+                    <input type="radio" name="skinType" value="Da dầu & Hỗn hợp"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(skinType == "Da dầu & Hỗn hợp" ? "checked" : "") />
+                    Da dầu
+                </label>
+
+                <label>
+                    <input type="radio" name="skinType" value="Da nhạy cảm"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(skinType == "Da nhạy cảm" ? "checked" : "") />
+                    Da nhạy cảm
+                </label>
+
+                <label>
+                    <input type="radio" name="skinType" value="Da lão hóa"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(skinType == "Da lão hóa" ? "checked" : "") />
+                    Da lão hóa
+                </label>
+
+                <h3>Giá thành</h3>
+
+                <label>
+                    <input type="radio" name="priceRange" value="under500"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(priceRange == "under500" ? "checked" : "") />
+                    Dưới 500.000đ
+                </label>
+
+                <label>
+                    <input type="radio" name="priceRange" value="500to1500"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(priceRange == "500to1500" ? "checked" : "") />
+                    500.000đ - 1.500.000đ
+                </label>
+
+                <label>
+                    <input type="radio" name="priceRange" value="over1500"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(priceRange == "over1500" ? "checked" : "") />
+                    Trên 1.500.000đ
+                </label>
+
+                <h3>Thương hiệu</h3>
+
+                <label>
+                    <input type="radio" name="brand" value="The Ordinary"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(brand == "The Ordinary" ? "checked" : "") />
+                    The Ordinary
+                </label>
+
+                <label>
+                    <input type="radio" name="brand" value="Skinceuticals"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(brand == "Skinceuticals" ? "checked" : "") />
+                    Skinceuticals
+                </label>
+
+                <label>
+                    <input type="radio" name="brand" value="Paula's Choice"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(brand == "Paula's Choice" ? "checked" : "") />
+                    Paula's Choice
+                </label>
+
+                <label>
+                    <input type="radio" name="brand" value="La Roche-Posay"
+                           onchange="document.getElementById('filterForm').submit()"
+                           @(brand == "La Roche-Posay" ? "checked" : "") />
+                    La Roche-Posay
+                </label>
+
+            </form>
+
+            <a href="/Product" class="btn-clear-filter">Xóa lọc</a>
+
+        </aside>
+
+        <main class="shop-products">
+
+            <div class="shop-toolbar">
+                <span>Hiển thị @totalItems sản phẩm</span>
+
+                <div>
+                    <span>SẮP XẾP THEO:</span>
+                    <select onchange="location.href=this.value">
+                        <option value="/Product?skinType=@skinType&priceRange=@priceRange&brand=@brand"
+                                selected="@(currentSort == "")">
+                            Mới nhất
+                        </option>
+
+                        <option value="/Product?sort=price_asc&skinType=@skinType&priceRange=@priceRange&brand=@brand"
+                                selected="@(currentSort == "price_asc")">
+                            Giá thấp đến cao
+                        </option>
+
+                        <option value="/Product?sort=price_desc&skinType=@skinType&priceRange=@priceRange&brand=@brand"
+                                selected="@(currentSort == "price_desc")">
+                            Giá cao đến thấp
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            @if (Model == null || Model.Count == 0)
+            {
+                <div class="empty-box">
+                    Không có sản phẩm phù hợp.
+                </div>
+            }
+            else
+            {
+                <div class="product-grid-clean">
+
+                    @foreach (var item in Model)
+                    {
+                        <a href="/Product/Detail/@item.Id" class="product-card">
+
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/products/serum1.webp" : item.ImageUrl)" alt="@item.Name" onerror="this.src='/images/products/serum1.webp'" />
+
+                            <p class="product-brand">
+                                @item.Brand
+                            </p>
+
+                            <h3>
+                                @item.Name
+                            </h3>
+
+                            <p class="product-price">
+                                @item.Price.ToString("N0")đ
+                            </p>
+
+
+                            <form method="post" action="/Cart/Add/@item.Id" class="shop-add-form">
+
+                                <button type="submit" class="shop-add-btn">
+                                    <i class="bi bi-bag"></i>
+                                    Thêm vào giỏ
+                                </button>
+
+                            </form> 
+
+                        </a>
+                    }
+
+                </div>
+            }
+
+            @if (totalPages > 1)
+            {
+                <div class="pagination-clean">
+
+                    @if (currentPage > 1)
+                    {
+                        <a href="/Product?page=@(currentPage - 1)&sort=@currentSort&skinType=@skinType&priceRange=@priceRange&brand=@brand">‹</a>
+                    }
+
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <a class="@(i == currentPage ? "active" : "")"
+                           href="/Product?page=@i&sort=@currentSort&skinType=@skinType&priceRange=@priceRange&brand=@brand">
+                            @i
+                        </a>
+                    }
+
+                    @if (currentPage < totalPages)
+                    {
+                        <a href="/Product?page=@(currentPage + 1)&sort=@currentSort&skinType=@skinType&priceRange=@priceRange&brand=@brand">›</a>
+                    }
+
+                </div>
+            }
+
+        </main>
+
+    </div>
+
+</div>

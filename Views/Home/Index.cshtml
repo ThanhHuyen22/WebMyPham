@@ -1,0 +1,236 @@
+@model List<WebMyPham.Models.Product>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+    var flashProducts = Model?.Take(12).ToList() ?? new List<WebMyPham.Models.Product>();
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home-new.css" asp-append-version="true" />
+}
+
+<div class="home-page">
+
+    <section class="hero-skince">
+        <div class="hero-text">
+            <span>PHIÊN BẢN GIỚI HẠN</span>
+            <h1>Đánh Thức Vẻ Đẹp<br />Thuần Khiết</h1>
+            <p>
+                Khám phá dòng sản phẩm Signature mới nhất từ Skince,
+                kết hợp giữa công nghệ sinh học tiên tiến và chiết xuất thảo mộc quý hiếm.
+            </p>
+
+            <div class="hero-actions">
+                <a href="/Product" class="btn-dark">MUA NGAY BÂY GIỜ →</a>
+                <a href="/Product" class="btn-light">XEM BỘ SƯU TẬP</a>
+            </div>
+        </div>
+
+        <div class="hero-img">
+            <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=1200" />
+            <div class="coupon-box">
+                🎟️ Ưu đãi độc quyền<br />
+                <b>Giảm 25% Tất Cả</b>
+            </div>
+        </div>
+    </section>
+
+    <section class="banner-slider">
+
+        <div class="banner-slide active">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1600" />
+            <div class="banner-content">
+                <h2>Skince</h2>
+                <h1>SĂN DEAL HỜI -<br />RẠNG NGỜI LÀN DA</h1>
+                <p>Giảm đến 50%</p>
+                <a href="/Product">MUA NGAY</a>
+            </div>
+        </div>
+
+        <div class="banner-slide">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1600" />
+            <div class="banner-content">
+                <h2>Skince</h2>
+                <h1>BỘ SƯU TẬP MỚI<br />DÀNH CHO DA NHẠY CẢM</h1>
+                <p>Mua 2 giảm thêm 10%</p>
+                <a href="/Product">KHÁM PHÁ</a>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="home-icons">
+        <a href="/Product"><span class="material-symbols-outlined">local_fire_department</span><p>Bán Chạy</p></a>
+        <a href="/Product"><span class="material-symbols-outlined">auto_awesome</span><p>Hàng Mới</p></a>
+        <a href="/Product"><span class="material-symbols-outlined">support_agent</span><p>Tư Vấn</p></a>
+        <a href="/Product"><span class="material-symbols-outlined">redeem</span><p>Khuyến Mãi</p></a>
+        <a href="/Product"><span class="material-symbols-outlined">spa</span><p>Skincare</p></a>
+        <a href="/Product"><span class="material-symbols-outlined">self_improvement</span><p>Spa & Clinic</p></a>
+        <a href="/Product"><span class="material-symbols-outlined">card_giftcard</span><p>Quà Tặng</p></a>
+        <a href="/Product"><span class="material-symbols-outlined">menu_book</span><p>Cẩm Nang</p></a>
+    </section>
+
+    <section class="flash-deals">
+        <div class="flash-head">
+            <div>
+                <h2>FLASH DEALS</h2>
+                <div class="flash-time">
+                    <span>02</span><b>:</b><span>45</span><b>:</b><span>49</span>
+                </div>
+            </div>
+
+            <a href="/Product">Xem tất cả</a>
+        </div>
+
+        <div class="flash-grid" id="flashSlider">
+            @foreach (var item in flashProducts)
+            {
+                <a href="/Product/Detail/@item.Id" class="flash-card">
+                    <div class="sale-tag">-25%</div>
+
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/products/serum1.webp" : item.ImageUrl)" alt="@item.Name" onerror="this.onerror=null;this.src='/images/products/serum1.webp';" />
+
+                    <div class="flash-info">
+                        <p>@item.Brand</p>
+                        <h3>@item.Name</h3>
+
+                        <div class="price-row">
+                            <strong>@item.Price.ToString("N0")đ</strong>
+                            <del>@((item.Price * 1.25m).ToString("N0"))đ</del>
+                        </div>
+
+                        <div class="sold-bar">
+                            <span></span>
+                            <small>Đã bán 70%</small>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    </section>
+
+    <section class="why-title">
+        <div>
+            <span>TẠI SAO CHỌN SKINCE?</span>
+            <h2>Trải Nghiệm Đẳng Cấp</h2>
+        </div>
+
+        <p>
+            Mọi sản phẩm đều được kiểm định khắt khe và mang lại hiệu quả vượt trội
+            trong thời gian ngắn nhất.
+        </p>
+    </section>
+
+    <section class="why-grid">
+        <div class="why-big">
+            <img src="/images/products/serum2.jpg" onerror="this.onerror=null;this.src='/images/products/serum1.webp';" />
+            <div>
+                <h2>Công Nghệ Đột Phá</h2>
+                <p>Ứng dụng AI trong phân tích biểu đồ da và cá nhân hóa liệu trình chăm sóc.</p>
+                <a href="/Product">Tìm hiểu thêm →</a>
+            </div>
+        </div>
+
+        <div class="why-side">
+            <div class="why-small img-card">
+                <img src="/images/products/serum3.jpg" onerror="this.onerror=null;this.src='/images/products/serum1.webp';" />
+                <div>
+                    <h3>Spa & Clinic</h3>
+                    <p>Liệu trình chuẩn chuyên sâu tại hệ thống Skince.</p>
+                </div>
+            </div>
+
+            <div class="why-small gold-card">
+                <span class="material-symbols-outlined">verified</span>
+                <h3>100% Chính Hãng</h3>
+                <p>Cam kết hoàn tiền nếu phát hiện hàng giả, hàng kém chất lượng.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div>
+            <h2>Nhận Ưu Đãi Độc Quyền</h2>
+            <p>Đăng ký nhận tin để biết về bộ sưu tập mới và khuyến mãi đặc biệt.</p>
+        </div>
+
+        <form>
+            <input type="email" placeholder="Email của bạn..." />
+            <button>ĐĂNG KÝ</button>
+        </form>
+    </section>
+
+    <section class="home-footer">
+        <div class="footer-services">
+            <div><span class="material-symbols-outlined">payments</span><p>Thanh toán<br />khi nhận hàng</p></div>
+            <div><span class="material-symbols-outlined">local_shipping</span><p>Giao nhanh<br />miễn phí 24H</p></div>
+            <div><span class="material-symbols-outlined">sync_alt</span><p>30 ngày đổi<br />trả miễn phí</p></div>
+            <div><span class="material-symbols-outlined">verified</span><p>Thương hiệu<br />uy tín</p></div>
+            <div><span class="material-symbols-outlined">support_agent</span><p>Hotline<br /><b>1800 6324</b></p></div>
+            <div><span class="material-symbols-outlined">location_on</span><p>Hệ thống<br />Skince</p></div>
+        </div>
+
+        <div class="footer-columns">
+            <div>
+                <h4>HỖ TRỢ KHÁCH HÀNG</h4>
+                <p><b>Hotline: 1800 6324</b></p>
+                <a href="#">Hướng dẫn đặt hàng</a>
+                <a href="#">Phương thức thanh toán</a>
+                <a href="#">Chính sách đổi trả</a>
+            </div>
+
+            <div>
+                <h4>VỀ SKINCE.VN</h4>
+                <a href="#">Giới thiệu Skince</a>
+                <a href="#">Chính sách bảo mật</a>
+                <a href="#">Tuyển dụng</a>
+            </div>
+
+            <div>
+                <h4>ĐỊA CHỈ TRỤ SỞ</h4>
+                <div class="map-box real-map">
+                    <iframe
+                        src="https://www.google.com/maps?q=71%20Tr%E1%BA%A7n%20Huy%20Li%E1%BB%87u%2C%20Ph%C6%B0%E1%BB%9Dng%2012%2C%20Qu%E1%BA%ADn%20Ph%C3%BA%20Nhu%E1%BA%ADn%2C%20TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p>71 Trần Huy Liệu, Phường 12, Quận Phú Nhuận, TP. Hồ Chí Minh</p>
+            </div>
+
+            <div>
+                <h4>CẬP NHẬT KHUYẾN MÃI</h4>
+                <form class="footer-subscribe">
+                    <input type="email" placeholder="Email của bạn" />
+                    <button>Đăng ký</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</div>
+<script>
+    let bannerIndex = 0;
+    const bannerSlides = document.querySelectorAll(".banner-slide");
+
+    setInterval(function () {
+        if (bannerSlides.length === 0) return;
+
+        bannerSlides[bannerIndex].classList.remove("active");
+        bannerIndex = (bannerIndex + 1) % bannerSlides.length;
+        bannerSlides[bannerIndex].classList.add("active");
+    }, 3500);
+
+    const flashSlider = document.getElementById("flashSlider");
+
+    setInterval(function () {
+        if (!flashSlider) return;
+
+        if (flashSlider.scrollLeft + flashSlider.clientWidth >= flashSlider.scrollWidth - 5) {
+            flashSlider.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+            flashSlider.scrollBy({ left: 230, behavior: "smooth" });
+        }
+    }, 3000);
+</script>

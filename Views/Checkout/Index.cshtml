@@ -1,0 +1,394 @@
+@model List<WebMyPham.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Thanh toán";
+
+    var cartItems = Model ?? new List<WebMyPham.Models.CartItem>();
+
+    decimal subtotal = 0;
+    decimal shippingFee = 30000;
+
+    foreach (var item in cartItems)
+    {
+        subtotal += item.Price * item.Quantity;
+    }
+
+    decimal total = subtotal + shippingFee;
+
+    string fullName = ViewBag.FullName as string ?? "";
+    string phone = ViewBag.Phone as string ?? "";
+    string address = ViewBag.Address as string ?? "";
+    string city = ViewBag.City as string ?? "";
+    string district = ViewBag.District as string ?? "";
+    string ward = ViewBag.Ward as string ?? "";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+}
+
+<div class="db-container checkout-page">
+
+    <h1 class="checkout-title">Thanh toán</h1>
+    <p class="checkout-desc">
+        Hoàn tất đơn hàng của bạn với quy trình bảo mật và tối giản.
+    </p>
+
+    @if (!cartItems.Any())
+    {
+        <div class="checkout-section">
+            <h2 class="checkout-section-title">Giỏ hàng đang trống</h2>
+            <p>Vui lòng chọn sản phẩm trước khi thanh toán.</p>
+            <a href="/Product" class="checkout-btn" style="display:inline-block;text-align:center;text-decoration:none;max-width:260px;">TIẾP TỤC MUA SẮM</a>
+        </div>
+    }
+    else
+    {
+        <form method="post" action="/Checkout/PlaceOrder" class="checkout-layout">
+
+            <div>
+                <div class="checkout-section">
+                    <h2 class="checkout-section-title">01. Thông tin giao hàng</h2>
+
+                    <div class="checkout-row">
+                        <div class="checkout-field">
+                            <label>Họ và tên</label>
+                            <input class="checkout-input"
+                                   type="text"
+                                   name="fullName"
+                                   value="@fullName"
+                                   placeholder="Nguyễn Văn A"
+                                   required />
+                        </div>
+
+                        <div class="checkout-field">
+                            <label>Số điện thoại</label>
+                            <input class="checkout-input"
+                                   type="text"
+                                   name="phone"
+                                   value="@phone"
+                                   placeholder="090 123 4567"
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="checkout-field">
+                        <label>Địa chỉ nhận hàng</label>
+                        <input class="checkout-input"
+                               type="text"
+                               name="address"
+                               value="@address"
+                               placeholder="Số nhà, tên đường..."
+                               required />
+                    </div>
+
+                    <div class="checkout-row">
+                        <div class="checkout-field">
+                            <label>Tỉnh / Thành phố</label>
+                            <select class="checkout-input"
+                                    id="provinceSelect"
+                                    name="city"
+                                    required>
+                                <option value="">-- Chọn tỉnh/thành phố --</option>
+                            </select>
+                        </div>
+
+                        <div class="checkout-field">
+                            <label>Quận / Huyện</label>
+                            <select class="checkout-input"
+                                    id="districtSelect"
+                                    name="district"
+                                    required>
+                                <option value="">-- Chọn quận/huyện --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="checkout-row">
+                        <div class="checkout-field">
+                            <label>Phường / Xã</label>
+                            <select class="checkout-input"
+                                    id="wardSelect"
+                                    name="ward"
+                                    required>
+                                <option value="">-- Chọn phường/xã --</option>
+                            </select>
+                        </div>
+
+                        <div class="checkout-field">
+                            <label>Ghi chú đơn hàng</label>
+                            <input class="checkout-input"
+                                   type="text"
+                                   name="note"
+                                   placeholder="Yêu cầu đặc biệt..." />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2 class="checkout-section-title">02. Phương thức thanh toán</h2>
+
+                    <label class="payment-card">
+                        <div class="payment-left">
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="BANK"
+                                   checked
+                                   onclick="showPayment('bank')" />
+
+                            <div>
+                                <div class="payment-title">Chuyển khoản ngân hàng</div>
+                                <div class="payment-desc">
+                                    Thanh toán an toàn qua QR code hoặc STK ngân hàng.
+                                </div>
+                            </div>
+                        </div>
+
+                        <span class="material-symbols-outlined">account_balance</span>
+                    </label>
+
+                    <div id="bankInfo" class="payment-detail payment-detail-active">
+                        <p><strong>Ngân hàng:</strong> Techcombank</p>
+                        <p><strong>Số tài khoản:</strong> 0763524718</p>
+                        <p><strong>Chủ tài khoản:</strong> DAISY BEAUTY</p>
+                        <p><strong>Nội dung:</strong> Thanh toán đơn hàng Daisy Beauty</p>
+
+                        <img src="https://img.vietqr.io/image/TCB-0763524718-compact2.png"
+                             width="210"
+                             alt="QR chuyển khoản" />
+                    </div>
+
+                    <label class="payment-card">
+                        <div class="payment-left">
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="MOMO"
+                                   onclick="showPayment('momo')" />
+
+                            <div>
+                                <div class="payment-title">Ví MoMo</div>
+                                <div class="payment-desc">
+                                    Thanh toán nhanh chóng và tiện lợi qua ứng dụng MoMo.
+                                </div>
+                            </div>
+                        </div>
+
+                        <span class="material-symbols-outlined">credit_card</span>
+                    </label>
+
+                    <div id="momoInfo" class="payment-detail">
+                        <p><strong>Số MoMo:</strong> 0763524718</p>
+                        <p><strong>Chủ ví:</strong> DAISY BEAUTY</p>
+
+                        <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png"
+                             width="120"
+                             alt="MoMo" />
+                    </div>
+
+                    <label class="payment-card">
+                        <div class="payment-left">
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="COD"
+                                   onclick="showPayment('none')" />
+
+                            <div>
+                                <div class="payment-title">Thanh toán khi nhận hàng (COD)</div>
+                                <div class="payment-desc">
+                                    Kiểm tra sản phẩm trước khi thanh toán cho đơn vị vận chuyển.
+                                </div>
+                            </div>
+                        </div>
+
+                        <span class="material-symbols-outlined">local_shipping</span>
+                    </label>
+                </div>
+            </div>
+
+            <aside class="order-box">
+                <h2 class="order-title">Đơn hàng của bạn</h2>
+
+                @foreach (var item in cartItems)
+                {
+                    <div class="order-item">
+                        <img class="order-img"
+                             src="@item.ImageUrl"
+                             alt="@item.ProductName" />
+
+                        <div>
+                            <div class="order-name">@item.ProductName</div>
+                            <div class="order-qty">Số lượng: @item.Quantity</div>
+                            <div class="order-price">
+                                @((item.Price * item.Quantity).ToString("N0"))đ
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <div class="order-divider"></div>
+
+                <div class="order-line">
+                    <span>Tạm tính</span>
+                    <span>@subtotal.ToString("N0")đ</span>
+                </div>
+
+                <div class="order-line">
+                    <span>Phí vận chuyển</span>
+                    <span>@shippingFee.ToString("N0")đ</span>
+                </div>
+
+                <div class="order-total">
+                    <span>Tổng cộng</span>
+                    <strong>@total.ToString("N0")đ</strong>
+                </div>
+
+                <button type="submit" class="checkout-btn">
+                    XÁC NHẬN ĐẶT HÀNG
+                </button>
+
+                <p class="checkout-note">
+                    Bằng cách đặt hàng, bạn đồng ý với các điều khoản bảo mật
+                    và chính sách bán hàng của Daisy Beauty.
+                </p>
+            </aside>
+
+        </form>
+    }
+</div>
+
+<script>
+    (function () {
+        function showPayment(type) {
+            document.getElementById("bankInfo")?.classList.remove("payment-detail-active");
+            document.getElementById("momoInfo")?.classList.remove("payment-detail-active");
+
+            if (type === "bank") {
+                document.getElementById("bankInfo")?.classList.add("payment-detail-active");
+            }
+
+            if (type === "momo") {
+                document.getElementById("momoInfo")?.classList.add("payment-detail-active");
+            }
+        }
+
+        window.showPayment = showPayment;
+
+        const oldProvince = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(city ?? ""));
+        const oldDistrict = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(district ?? ""));
+        const oldWard = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ward ?? ""));
+
+        const provinceSelect = document.getElementById("provinceSelect");
+        const districtSelect = document.getElementById("districtSelect");
+        const wardSelect = document.getElementById("wardSelect");
+
+        if (!provinceSelect || !districtSelect || !wardSelect) return;
+
+        async function fetchJson(url) {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Không tải được dữ liệu địa chỉ");
+            return await response.json();
+        }
+
+        async function loadProvinces() {
+            try {
+                const provinces = await fetchJson("https://provinces.open-api.vn/api/p/");
+
+                provinceSelect.innerHTML = '<option value="">-- Chọn tỉnh/thành phố --</option>';
+
+                provinces.forEach(province => {
+                    const option = document.createElement("option");
+                    option.value = province.name;
+                    option.textContent = province.name;
+                    option.dataset.code = province.code;
+
+                    if (province.name === oldProvince) {
+                        option.selected = true;
+                    }
+
+                    provinceSelect.appendChild(option);
+                });
+
+                const selectedProvince = provinceSelect.options[provinceSelect.selectedIndex];
+
+                if (selectedProvince && selectedProvince.dataset.code) {
+                    await loadDistricts(selectedProvince.dataset.code, oldDistrict, oldWard);
+                }
+
+            } catch (error) {
+                console.error("Lỗi load tỉnh/thành:", error);
+            }
+        }
+
+        async function loadDistricts(provinceCode, selectedDistrict = "", selectedWard = "") {
+            districtSelect.innerHTML = '<option value="">-- Chọn quận/huyện --</option>';
+            wardSelect.innerHTML = '<option value="">-- Chọn phường/xã --</option>';
+
+            if (!provinceCode) return;
+
+            try {
+                const province = await fetchJson(`https://provinces.open-api.vn/api/p/${provinceCode}?depth=2`);
+
+                province.districts.forEach(district => {
+                    const option = document.createElement("option");
+                    option.value = district.name;
+                    option.textContent = district.name;
+                    option.dataset.code = district.code;
+
+                    if (district.name === selectedDistrict) {
+                        option.selected = true;
+                    }
+
+                    districtSelect.appendChild(option);
+                });
+
+                const selected = districtSelect.options[districtSelect.selectedIndex];
+
+                if (selected && selected.dataset.code) {
+                    await loadWards(selected.dataset.code, selectedWard);
+                }
+
+            } catch (error) {
+                console.error("Lỗi load quận/huyện:", error);
+            }
+        }
+
+        async function loadWards(districtCode, selectedWard = "") {
+            wardSelect.innerHTML = '<option value="">-- Chọn phường/xã --</option>';
+
+            if (!districtCode) return;
+
+            try {
+                const district = await fetchJson(`https://provinces.open-api.vn/api/d/${districtCode}?depth=2`);
+
+                district.wards.forEach(ward => {
+                    const option = document.createElement("option");
+                    option.value = ward.name;
+                    option.textContent = ward.name;
+
+                    if (ward.name === selectedWard) {
+                        option.selected = true;
+                    }
+
+                    wardSelect.appendChild(option);
+                });
+
+            } catch (error) {
+                console.error("Lỗi load phường/xã:", error);
+            }
+        }
+
+        provinceSelect.onchange = function () {
+            const selectedOption = provinceSelect.options[provinceSelect.selectedIndex];
+            const provinceCode = selectedOption ? selectedOption.dataset.code : "";
+            loadDistricts(provinceCode);
+        };
+
+        districtSelect.onchange = function () {
+            const selectedOption = districtSelect.options[districtSelect.selectedIndex];
+            const districtCode = selectedOption ? selectedOption.dataset.code : "";
+            loadWards(districtCode);
+        };
+
+        loadProvinces();
+    })();
+</script>

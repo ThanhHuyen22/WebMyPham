@@ -1,0 +1,53 @@
+﻿@model List<WebMyPham.Models.User>
+@{ ViewData["Title"]="Tài khoản & Phân quyền"; ViewData["Active"]="Settings"; Layout="~/Views/Shared/_AdminLayout.cshtml"; }
+<link rel="stylesheet" href="/css/admin-settings-advanced.css" />
+<div class="admin-settings-page">
+@if (TempData["Success"] != null) { <div class="setting-success">@TempData["Success"]</div> }
+@if (TempData["Error"] != null) { <div class="setting-error">@TempData["Error"]</div> }
+<div class="admin-settings-head"><div><h1>Tài khoản & Phân quyền</h1><p>Quản lý đội ngũ vận hành và thiết lập quyền truy cập cho từng vai trò trong hệ thống.</p></div></div>
+<div class="settings-shell">
+<div class="settings-left">
+    <input class="settings-search" placeholder="Tìm cài đặt..." />
+    <a class="settings-menu-link " href="/Admin/Settings"><span class="icon">▣</span><div><h3>Cài đặt chung</h3><p>Tên, Logo, Thông tin liên hệ</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPayment"><span class="icon">💳</span><div><h3>Thanh toán</h3><p>Cấu hình cổng thanh toán</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsShipping"><span class="icon">🚚</span><div><h3>Vận chuyển</h3><p>Đơn vị vận chuyển, phí ship</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsSeo"><span class="icon">⌕</span><div><h3>Tối ưu hóa SEO</h3><p>Metadata, keywords, Google preview</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPolicy"><span class="icon">⚖</span><div><h3>Chính sách & Pháp lý</h3><p>Điều khoản, bảo mật, hoàn tiền</p></div></a>
+    <a class="settings-menu-link active" href="/Admin/SettingsPermissions"><span class="icon">👥</span><div><h3>Tài khoản & Phân quyền</h3><p>Nhân viên, cấp quyền truy cập</p></div></a>
+</div>
+<div>
+    <form method="post" action="/Admin/AddStaff" class="settings-card" style="margin-bottom:24px">
+        <h2>Thêm nhân viên</h2>
+        <div class="form-row"><label>Họ tên</label><input name="fullName" required /></div>
+        <div class="form-row"><label>Email</label><input name="email" type="email" required /></div>
+        <div class="form-row"><label>Mật khẩu</label><input name="password" placeholder="Mặc định 123456 nếu bỏ trống" /></div>
+        <div class="form-row"><label>Vai trò</label><select name="role"><option>Staff</option><option>Editor</option><option>Viewer</option><option>Admin</option></select></div>
+        <button class="btn-black" type="submit">+ Thêm nhân viên</button>
+    </form>
+    <table class="staff-table">
+        <thead><tr><th>Nhân viên</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td><b>@u.FullName</b><br /><small>@u.Email</small></td>
+                <td><span class="role-badge">@u.Role</span></td>
+                <td>● Đang hoạt động</td>
+                <td>
+                    <form method="post" action="/Admin/UpdateStaffRole" class="inline-form">
+                        <input type="hidden" name="id" value="@u.Id" />
+                        <select name="role"><option selected="@(u.Role == "Staff")">Staff</option><option selected="@(u.Role == "Editor")">Editor</option><option selected="@(u.Role == "Viewer")">Viewer</option><option selected="@(u.Role == "Admin")">Admin</option></select>
+                        <button class="btn-outline" type="submit">Lưu</button>
+                    </form>
+                    <form method="post" action="/Admin/DeleteStaff" class="inline-form" onsubmit="return confirm('Xóa nhân viên này?')">
+                        <input type="hidden" name="id" value="@u.Id" />
+                        <button class="btn-outline" type="submit">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+</div>
+</div>

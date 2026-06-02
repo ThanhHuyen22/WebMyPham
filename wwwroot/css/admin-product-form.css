@@ -1,0 +1,2 @@
+/* File này được _Layout.cshtml gọi để tránh lỗi 404.
+   Các trang admin chính đang dùng các file CSS riêng như admin-create-product.css, admin-products.css. */

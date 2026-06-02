@@ -1,0 +1,144 @@
+﻿@model List<WebMyPham.Models.Order>
+
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/order-history.css" asp-append-version="true" />
+}
+
+<div class="order-history-page db-container">
+
+    <div class="breadcrumb">TÀI KHOẢN &nbsp;›&nbsp; LỊCH SỬ ĐƠN HÀNG</div>
+
+    <h1>Lịch sử đơn hàng</h1>
+    <p class="page-desc">
+        Theo dõi và quản lý các đơn hàng mỹ phẩm cao cấp của bạn tại đây.
+    </p>
+
+    <div class="order-tabs">
+        <a href="/Order/History">TẤT CẢ</a>
+        <a href="/Order/History?status=Chờ thanh toán">CHỜ THANH TOÁN</a>
+        <a href="/Order/History?status=Đang xử lý">ĐANG XỬ LÝ</a>
+        <a href="/Order/History?status=Đang vận chuyển">ĐANG VẬN CHUYỂN</a>
+        <a href="/Order/History?status=Đã giao">ĐÃ GIAO</a>
+        <a href="/Order/History?status=Đã hủy">ĐÃ HỦY</a>
+    </div>
+
+    <form method="get" class="order-filter">
+        <input type="text"
+               name="keyword"
+               placeholder="🔍 Tìm kiếm theo mã đơn hoặc sản phẩm..." />
+
+        <div>
+            <input type="date" name="fromDate" />
+            <span>đến</span>
+            <input type="date" name="toDate" />
+            <button type="submit">Lọc</button>
+        </div>
+    </form>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="empty-order">
+            Bạn chưa có đơn hàng nào.
+        </div>
+    }
+    else
+    {
+        foreach (var order in Model)
+        {
+            string statusClass = "status-processing";
+
+            if (order.Status == "Đã giao")
+            {
+                statusClass = "status-success";
+            }
+            else if (order.Status == "Đã hủy")
+            {
+                statusClass = "status-cancel";
+            }
+            else if (order.Status == "Đang vận chuyển")
+            {
+                statusClass = "status-shipping";
+            }
+
+            <div class="order-card @(order.Status == "Đã hủy" ? "order-cancelled" : "")">
+
+                <div class="order-card-top">
+                    <div class="order-left">
+                        <div class="order-icon">⌚</div>
+
+                        <div>
+                            <div class="order-code">
+                                #SKN-@order.Id.ToString("0000")
+                                <span class="order-status @statusClass">@order.Status</span>
+                            </div>
+
+                            <div class="order-info">
+                                Ngày đặt: @order.OrderDate.ToString("dd 'Tháng' M, yyyy")
+                            </div>
+
+                            <div class="order-info">
+                                Thanh toán: @order.PaymentMethod
+                            </div>
+
+                            @if (order.Status != "Đã hủy")
+                            {
+                                <div class="order-route">⌘ Lộ trình đơn hàng</div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="order-right">
+                        <div class="order-total">
+                            @order.TotalAmount.ToString("N0")đ
+                        </div>
+
+                        <div class="order-actions">
+                            @if (order.Status == "Chờ thanh toán" || order.Status == "Đang xử lý")
+                            {
+                                <a class="btn-dark"
+                                   href="/Order/Cancel/@order.Id"
+                                   onclick="return confirm('Bạn có chắc muốn hủy đơn hàng này không?')">
+                                    HỦY ĐƠN HÀNG
+                                </a>
+                            }
+
+                            @if (order.Status == "Đã giao")
+                            {
+                                <a class="btn-outline" href="#">ĐÁNH GIÁ</a>
+                                <a class="btn-dark" href="#">MUA LẠI</a>
+                            }
+
+                            <a class="btn-outline" href="/Order/Detail/@order.Id">
+                                XEM CHI TIẾT
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-products">
+                    @foreach (var detail in order.OrderDetails.Take(2))
+                    {
+                        <img src="@detail.Product.ImageUrl" alt="@detail.Product.Name" />
+                    }
+
+                    <div>
+                        @if (order.OrderDetails.Count > 0)
+                        {
+                            <div>@order.OrderDetails.First().Product.Name</div>
+                        }
+
+                        @if (order.OrderDetails.Count > 1)
+                        {
+                            <small>+@(order.OrderDetails.Count - 1) sản phẩm khác</small>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        }
+    }
+</div>

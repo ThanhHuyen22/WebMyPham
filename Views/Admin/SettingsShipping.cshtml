@@ -1,0 +1,28 @@
+﻿@{ ViewData["Title"]="Vận chuyển & Giao hàng"; ViewData["Active"]="Settings"; Layout="~/Views/Shared/_AdminLayout.cshtml"; }
+<link rel="stylesheet" href="/css/admin-settings-advanced.css" />
+<div class="admin-settings-page">
+@if (TempData["Success"] != null) { <div class="setting-success">@TempData["Success"]</div> }
+<div class="admin-settings-head"><div><h1>Vận chuyển & Giao hàng</h1><p>Thiết lập phương thức vận chuyển, tính phí ship linh hoạt theo khu vực và cân nặng.</p></div></div>
+<div class="settings-shell">
+<div class="settings-left">
+    <input class="settings-search" placeholder="Tìm cài đặt..." />
+    <a class="settings-menu-link " href="/Admin/Settings"><span class="icon">▣</span><div><h3>Cài đặt chung</h3><p>Tên, Logo, Thông tin liên hệ</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPayment"><span class="icon">💳</span><div><h3>Thanh toán</h3><p>Cấu hình cổng thanh toán</p></div></a>
+    <a class="settings-menu-link active" href="/Admin/SettingsShipping"><span class="icon">🚚</span><div><h3>Vận chuyển</h3><p>Đơn vị vận chuyển, phí ship</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsSeo"><span class="icon">⌕</span><div><h3>Tối ưu hóa SEO</h3><p>Metadata, keywords, Google preview</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPolicy"><span class="icon">⚖</span><div><h3>Chính sách & Pháp lý</h3><p>Điều khoản, bảo mật, hoàn tiền</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPermissions"><span class="icon">👥</span><div><h3>Tài khoản & Phân quyền</h3><p>Nhân viên, cấp quyền truy cập</p></div></a>
+</div>
+<form method="post" action="/Admin/SaveShippingSettings" class="settings-grid">
+    <div>
+        <div class="shipping-card"><h2>Đơn vị vận chuyển</h2><p><b>GHN</b> - Đã kết nối</p><p><b>J&T Express</b> - <button class="btn-outline" type="button">Kết nối ngay</button></p><p><b>Viettel Post</b> - <button class="btn-outline" type="button">Kết nối ngay</button></p></div>
+        <div class="shipping-card"><h2>Phí ship theo khu vực</h2><div class="form-row"><label>Nội thành</label><input name="cityFee" value="@ViewBag.CityFee" /></div><div class="form-row"><label>Ngoại tỉnh</label><input name="provinceFee" value="@ViewBag.ProvinceFee" /></div></div>
+    </div>
+    <aside>
+        <div class="shipping-card black-card"><h2>🚚 Miễn phí vận chuyển</h2><div class="switch-row"><label>Trạng thái kích hoạt</label><input type="checkbox" name="freeShippingEnabled" @(ViewBag.FreeShippingEnabled == "true" ? "checked" : "") /></div><label>Giá trị đơn hàng tối thiểu</label><input name="minOrder" value="@ViewBag.MinOrder" /></div>
+        <div class="shipping-card"><h2>Hiệu suất vận chuyển</h2><b style="font-size:32px">1.240</b><p style="color:#16a34a">+12% tháng này</p></div>
+        <button class="btn-black" type="submit">Lưu thay đổi</button>
+    </aside>
+</form>
+</div>
+</div>

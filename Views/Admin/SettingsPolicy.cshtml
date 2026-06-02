@@ -1,0 +1,22 @@
+﻿@{ ViewData["Title"]="Chính sách & Pháp lý"; ViewData["Active"]="Settings"; Layout="~/Views/Shared/_AdminLayout.cshtml"; }
+<link rel="stylesheet" href="/css/admin-settings-advanced.css" />
+<div class="admin-settings-page">
+@if (TempData["Success"] != null) { <div class="setting-success">@TempData["Success"]</div> }
+<div class="admin-settings-head"><div><h1>Chính sách & Pháp lý</h1><p>Quản lý và biên tập điều khoản dịch vụ, chính sách bảo mật và hoàn tiền.</p></div><button class="btn-outline" type="button" onclick="window.print()">👁 Xem trước</button></div>
+<div class="settings-shell">
+<div class="settings-left">
+    <input class="settings-search" placeholder="Tìm cài đặt..." />
+    <a class="settings-menu-link " href="/Admin/Settings"><span class="icon">▣</span><div><h3>Cài đặt chung</h3><p>Tên, Logo, Thông tin liên hệ</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPayment"><span class="icon">💳</span><div><h3>Thanh toán</h3><p>Cấu hình cổng thanh toán</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsShipping"><span class="icon">🚚</span><div><h3>Vận chuyển</h3><p>Đơn vị vận chuyển, phí ship</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsSeo"><span class="icon">⌕</span><div><h3>Tối ưu hóa SEO</h3><p>Metadata, keywords, Google preview</p></div></a>
+    <a class="settings-menu-link active" href="/Admin/SettingsPolicy"><span class="icon">⚖</span><div><h3>Chính sách & Pháp lý</h3><p>Điều khoản, bảo mật, hoàn tiền</p></div></a>
+    <a class="settings-menu-link " href="/Admin/SettingsPermissions"><span class="icon">👥</span><div><h3>Tài khoản & Phân quyền</h3><p>Nhân viên, cấp quyền truy cập</p></div></a>
+</div>
+<form method="post" action="/Admin/SavePolicySettings" class="policy-editor settings-card">
+    <h2>Điều khoản Dịch vụ Skince</h2>
+    <textarea name="policyContent">@ViewBag.PolicyContent</textarea>
+    <div class="settings-actions"><a href="/Admin/Settings">Hủy thay đổi</a><button class="btn-black" type="submit">Lưu thay đổi</button></div>
+</form>
+</div>
+</div>

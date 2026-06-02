@@ -1,0 +1,230 @@
+﻿.blog-page {
+    background: #f7f7f7;
+    color: #111;
+}
+
+.blog-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 620px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 35px;
+    gap: 70px;
+}
+
+    .blog-hero p,
+    .research p {
+        font-size: 11px;
+        letter-spacing: 3px;
+        font-weight: 800;
+        color: #666;
+    }
+
+    .blog-hero h1 {
+        font-size: 48px;
+        line-height: 1.05;
+        margin: 18px 0;
+    }
+
+    .blog-hero span {
+        display: block;
+        color: #555;
+        line-height: 1.8;
+        max-width: 520px;
+        margin-bottom: 32px;
+    }
+
+    .blog-hero a,
+    .mission a {
+        display: inline-block;
+        background: #000;
+        color: #fff;
+        padding: 15px 28px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .blog-hero img {
+        width: 100%;
+        height: 520px;
+        object-fit: cover;
+    }
+
+.philosophy,
+.research,
+.ingredients,
+.newsletter {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 35px;
+}
+
+    .philosophy h2,
+    .ingredients h2 {
+        font-size: 38px;
+        margin-bottom: 35px;
+    }
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 28px;
+}
+
+    .philosophy-grid img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    .philosophy-grid .big-img {
+        height: 360px;
+    }
+
+.quote-box {
+    background: #fff2de;
+    padding: 35px;
+    line-height: 1.8;
+}
+
+.research h2 {
+    font-size: 44px;
+    line-height: 1.1;
+    margin-bottom: 45px;
+}
+
+.research-list {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 45px;
+}
+
+    .research-list strong {
+        font-size: 42px;
+        color: #ccc;
+    }
+
+    .research-list p {
+        color: #555;
+        line-height: 1.7;
+    }
+
+.ingredients {
+    text-align: center;
+}
+
+    .ingredients > p {
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+.ingredient-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 24px;
+    text-align: left;
+}
+
+    .ingredient-grid img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+    }
+
+    .ingredient-grid small {
+        display: block;
+        margin-top: 18px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #777;
+    }
+
+    .ingredient-grid h3 {
+        margin: 8px 0;
+        font-size: 18px;
+    }
+
+    .ingredient-grid p {
+        color: #555;
+        line-height: 1.6;
+    }
+
+.mission {
+    margin-top: 60px;
+    background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.35)), url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1300&q=80");
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+    .mission div {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 90px 35px;
+    }
+
+    .mission h2 {
+        font-size: 38px;
+    }
+
+    .mission p {
+        max-width: 560px;
+        line-height: 1.8;
+    }
+
+.mission-points {
+    display: flex;
+    gap: 40px;
+    margin: 32px 0;
+}
+
+.newsletter {
+    text-align: center;
+    padding: 100px 35px;
+}
+
+    .newsletter h2 {
+        font-size: 34px;
+    }
+
+    .newsletter p {
+        color: #555;
+    }
+
+    .newsletter form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 28px;
+    }
+
+    .newsletter input {
+        width: 360px;
+        height: 48px;
+        border: 1px solid #ccc;
+        padding: 0 15px;
+    }
+
+    .newsletter button {
+        width: 120px;
+        background: #000;
+        color: #fff;
+        border: none;
+        font-weight: 800;
+    }
+
+@media(max-width: 900px) {
+    .blog-hero,
+    .philosophy-grid,
+    .research-list,
+    .ingredient-grid {
+        grid-template-columns: 1fr;
+    }
+
+        .blog-hero h1 {
+            font-size: 36px;
+        }
+}

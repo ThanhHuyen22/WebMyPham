@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Chăm sóc da";
+}
+
+<section class="journal-hero">
+    <div>
+        <span class="badge-soft">EDITOR'S PICK</span>
+        <h1>Nghệ Thuật Chăm Sóc Da Thuần Khiết</h1>
+        <p>Khám phá hành trình nuôi dưỡng vẻ đẹp rạng rỡ từ bên trong với những thành phần thảo mộc quý giá.</p>
+        <a href="#" class="btn-green">Đọc Bài Viết Mới Nhất →</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1598300188904-6287d52746ad" />
+</section>
+
+<section class="journal-tabs">
+    <a class="active">Tất cả</a>
+    <a>Chăm Sóc Da</a>
+    <a>Thảo Mộc</a>
+    <a>Lối Sống</a>
+    <a>Thành Phần</a>
+</section>
+
+<section class="journal-grid db-container">
+
+    @{
+        var posts = new[]
+        {
+        new {Img="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b", Tag="THÀNH PHẦN", Title="Sức Mạnh Từ Chiết Xuất Hoa Cúc La Mã", Text="Tìm hiểu lý do tại sao loài hoa nhỏ bé này lại là vị cứu tinh cho làn da nhạy cảm."},
+        new {Img="https://images.unsplash.com/photo-1620916566398-39f1143ab7be", Tag="CHĂM SÓC DA", Title="5 Bước Cho Làn Da Căng Bóng Mùa Thu", Text="Chế độ chăm sóc đặc biệt để duy trì độ ẩm và độ đàn hồi tự nhiên."},
+        new {Img="https://images.unsplash.com/photo-1556228578-8c89e6adf883", Tag="LỐI SỐNG", Title="Nghi Thức Buổi Sáng: Đánh Thức Vẻ Đẹp", Text="Hành trình rạng rỡ bắt đầu từ một vài phút chăm sóc bản thân mỗi sáng."},
+        new {Img="https://images.unsplash.com/photo-1571781926291-c477ebfd024b", Tag="THÀNH PHẦN", Title="Vitamin C: Từ Thiên Nhiên Đến Làn Da", Text="Giải mã nguồn gốc và hiệu quả làm sáng da tự nhiên."},
+        new {Img="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108", Tag="RITUALS", Title="Massage Mặt Tại Nhà Như Ở Spa", Text="Kỹ thuật massage giúp tăng lưu thông máu và thư giãn làn da."},
+        new {Img="https://images.unsplash.com/photo-1556228720-195a672e8a03", Tag="BỀN VỮNG", Title="Lối Sống Xanh Và Vẻ Đẹp Bền Vững", Text="Vẻ đẹp thật sự không chỉ nằm ở hiệu quả mà còn ở trách nhiệm."}
+        };
+    }
+
+    @foreach (var post in posts)
+    {
+        <article class="journal-card">
+            <div class="journal-img">
+                <img src="@post.Img" />
+                <span>@post.Tag</span>
+            </div>
+            <h3>@post.Title</h3>
+            <p>@post.Text</p>
+            <a href="#">Đọc tiếp ›</a>
+        </article>
+    }
+
+</section>
+
+<div class="journal-pages">
+    <a>‹</a>
+    <a class="active">1</a>
+    <a>2</a>
+    <a>3</a>
+    <a>›</a>
+</div>
+
+<section class="journal-newsletter">
+    <div>♡</div>
+    <h2>Nhận Bản Tin Beauty Journal</h2>
+    <p>Đăng ký để nhận bí quyết làm đẹp độc quyền và ưu đãi đặc biệt.</p>
+    <form>
+        <input placeholder="Địa chỉ email của bạn" />
+        <button type="button">Tham Gia</button>
+    </form>
+</section>

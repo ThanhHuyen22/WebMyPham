@@ -1,0 +1,53 @@
+﻿@model WebMyPham.Models.User
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+    ViewBag.AccountPage = "Profile";
+}
+
+<link rel="stylesheet" href="/css/account-sidebar.css" />
+<link rel="stylesheet" href="/css/profile.css" />
+
+@if (Model == null)
+{
+    <div class="account-page"><div>Không tìm thấy thông tin tài khoản.</div></div>
+    return;
+}
+
+<div class="account-page">
+    @await Html.PartialAsync("_AccountSidebar")
+
+    <main class="account-content">
+        <div class="breadcrumb">TÀI KHOẢN › HỒ SƠ CÁ NHÂN</div>
+        <h1>Hồ sơ cá nhân</h1>
+        <p class="desc">Cập nhật thông tin cá nhân và quản lý tùy chọn bảo mật tài khoản của bạn.</p>
+
+        <div class="profile-card">
+            <div class="profile-top">
+                <div class="profile-avatar">
+                    <img src="https://ui-avatars.com/api/?name=@Uri.EscapeDataString(Model.FullName)&background=f5dfb0&color=111&bold=true" alt="@Model.FullName" />
+                </div>
+
+                <div class="profile-main">
+                    <h2>@Model.FullName</h2>
+                    <span>Thành viên từ @(Model.BirthDate?.Year ?? DateTime.Now.Year)</span>
+                    <div class="badges">
+                        <span class="badge gold">@(Model.Rank ?? "THÀNH VIÊN")</span>
+                        <span class="badge point">@Model.Points điểm</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="info-grid">
+                <div><label>HỌ VÀ TÊN</label><p>@Model.FullName</p></div>
+                <div><label>ĐỊA CHỈ EMAIL</label><p>@Model.Email</p></div>
+                <div><label>SỐ ĐIỆN THOẠI</label><p>@(Model.Phone ?? "Chưa cập nhật")</p></div>
+                <div><label>NGÀY SINH</label><p>@(Model.BirthDate?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật")</p></div>
+                <div><label>GIỚI TÍNH</label><p>@(Model.Gender ?? "Chưa cập nhật")</p></div>
+            </div>
+
+            <a href="/Account/PersonalInfo" class="edit-btn">CHỈNH SỬA THÔNG TIN</a>
+        </div>
+    </main>
+</div>

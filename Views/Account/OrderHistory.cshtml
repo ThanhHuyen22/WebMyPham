@@ -1,0 +1,71 @@
+﻿@model List<WebMyPham.Models.Order>
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng";
+    ViewBag.AccountPage = "Orders";
+}
+
+<link rel="stylesheet" href="/css/account-sidebar.css" />
+<link rel="stylesheet" href="/css/order-history.css" />
+
+<div class="account-page">
+    @await Html.PartialAsync("_AccountSidebar")
+
+    <main class="order-content">
+        <div class="order-breadcrumb">TÀI KHOẢN › <b>LỊCH SỬ ĐƠN HÀNG</b></div>
+        <h1>Lịch sử đơn hàng</h1>
+        <p class="page-desc">Theo dõi và quản lý các đơn hàng mỹ phẩm của bạn tại đây.</p>
+
+        <div class="order-tabs">
+            <a class="@(ViewBag.Status == null ? "active" : "")" href="/Account/OrderHistory">TẤT CẢ</a>
+            <a class="@(ViewBag.Status == "Chờ thanh toán" ? "active" : "")" href="/Account/OrderHistory?status=Chờ thanh toán">CHỜ THANH TOÁN</a>
+            <a class="@(ViewBag.Status == "Đang xử lý" ? "active" : "")" href="/Account/OrderHistory?status=Đang xử lý">ĐANG XỬ LÝ</a>
+            <a class="@(ViewBag.Status == "Đang giao" ? "active" : "")" href="/Account/OrderHistory?status=Đang giao">ĐANG VẬN CHUYỂN</a>
+            <a class="@(ViewBag.Status == "Đã giao" ? "active" : "")" href="/Account/OrderHistory?status=Đã giao">ĐÃ GIAO</a>
+            <a class="@(ViewBag.Status == "Đã hủy" ? "active" : "")" href="/Account/OrderHistory?status=Đã hủy">ĐÃ HỦY</a>
+        </div>
+
+        <form method="get" class="order-filter">
+            <input name="keyword" value="@ViewBag.Keyword" placeholder="Tìm kiếm theo mã đơn hoặc sản phẩm..." />
+            <input type="date" name="fromDate" value="@ViewBag.FromDate" />
+            <span>đến</span>
+            <input type="date" name="toDate" value="@ViewBag.ToDate" />
+            <button type="submit">Tìm</button>
+        </form>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="empty-order">Bạn chưa có đơn hàng nào.</div>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                var statusClass = item.Status == "Đã hủy" ? "status-cancel" : item.Status == "Đã giao" ? "status-success" : item.Status == "Đang giao" ? "status-shipping" : "status-processing";
+                <div class="order-card @(item.Status == "Đã hủy" ? "order-cancelled" : "")">
+                    <div class="order-card-top">
+                        <div class="order-left">
+                            <div class="order-icon">@(item.Status == "Đã hủy" ? "✕" : item.Status == "Đã giao" ? "✓" : "◷")</div>
+                            <div>
+                                <div class="order-code">#SKN-@item.Id.ToString("0000") <span class="order-status @statusClass">@item.Status</span></div>
+                                <p class="order-info">Ngày đặt: @item.OrderDate.ToString("dd/MM/yyyy")</p>
+                                <p class="order-info">Thanh toán: @item.PaymentMethod</p>
+                                <p class="order-route">Lộ trình đơn hàng</p>
+                            </div>
+                        </div>
+
+                        <div class="order-right">
+                            <div class="order-total">@item.TotalAmount.ToString("N0")đ</div>
+                            <div class="order-actions">
+                                @if (item.Status == "Đang xử lý" || item.Status == "Chờ thanh toán")
+                                {
+                                    <a class="btn-dark" href="/Account/CancelOrder/@item.Id" onclick="return confirm('Bạn có chắc muốn hủy đơn hàng này không?')">HỦY ĐƠN HÀNG</a>
+                                }
+                                <a class="btn-outline" href="/Account/OrderDetail/@item.Id">XEM CHI TIẾT</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </main>
+</div>

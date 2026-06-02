@@ -1,0 +1,26 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    var userName = Context.Session.GetString("UserName") ?? "Khách hàng";
+    var avatarText = Uri.EscapeDataString(userName);
+    var avatarUrl = $"https://ui-avatars.com/api/?name={avatarText}&background=f5dfb0&color=111&bold=true";
+    var page = ViewBag.AccountPage as string ?? "";
+}
+
+<aside class="account-sidebar">
+    <div class="account-user">
+        <div class="avatar-box">
+            <img src="@avatarUrl" alt="@userName" />
+        </div>
+        <div>
+            <h3>@userName</h3>
+            <p>Thành viên đã xác minh</p>
+        </div>
+    </div>
+
+    <nav class="account-menu">
+        <a href="/Account/Profile" class="@(page == "Profile" ? "active" : "")">👤 <span>Hồ sơ</span></a>
+        <a href="/Account/OrderHistory" class="@(page == "Orders" ? "active" : "")">📦 <span>Đơn hàng</span></a>
+        <a href="/Account/Address" class="@(page == "Address" ? "active" : "")">📍 <span>Sổ địa chỉ</span></a>
+        <a href="/Account/PersonalInfo" class="@(page == "Setting" ? "active" : "")">⚙ <span>Cài đặt</span></a>
+    </nav>
+</aside>

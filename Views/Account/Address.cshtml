@@ -1,0 +1,56 @@
+﻿@model WebMyPham.Models.User
+@{
+    ViewData["Title"] = "Sổ địa chỉ";
+    ViewBag.AccountPage = "Address";
+    var fullName = Model?.FullName ?? Context.Session.GetString("UserName") ?? "Khách hàng";
+}
+
+<link rel="stylesheet" href="/css/account-sidebar.css" />
+<link rel="stylesheet" href="/css/account-address.css" />
+
+<div class="account-page">
+    @await Html.PartialAsync("_AccountSidebar")
+
+    <main class="address-content">
+        <div class="breadcrumb">TÀI KHOẢN › SỔ ĐỊA CHỈ</div>
+        <div class="address-head">
+            <div>
+                <h1>Sổ địa chỉ</h1>
+                <p>Quản lý địa chỉ nhận hàng để thanh toán nhanh hơn.</p>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="success">@TempData["Success"]</div>
+        }
+
+        <form method="post" action="/Account/Address" class="address-card">
+            <label>HỌ VÀ TÊN</label>
+            <input name="FullName" value="@fullName" placeholder="Nhập họ tên người nhận" required />
+
+            <label>SỐ ĐIỆN THOẠI</label>
+            <input name="Phone" value="@(Model?.Phone ?? "")" placeholder="Nhập số điện thoại" required />
+
+            <label>ĐỊA CHỈ CỤ THỂ</label>
+            <input name="Address" value="@(Model?.Address ?? "")" placeholder="Số nhà, tên đường..." required />
+
+            <div class="grid-3">
+                <div>
+                    <label>TỈNH / THÀNH PHỐ</label>
+                    <input name="City" value="@(Model?.City ?? "")" placeholder="Ví dụ: TP. Hồ Chí Minh" required />
+                </div>
+                <div>
+                    <label>QUẬN / HUYỆN</label>
+                    <input name="District" value="@(Model?.District ?? "")" placeholder="Ví dụ: Bình Chánh" required />
+                </div>
+                <div>
+                    <label>PHƯỜNG / XÃ</label>
+                    <input name="Ward" value="@(Model?.Ward ?? "")" placeholder="Ví dụ: Xã Hợp Thành" required />
+                </div>
+            </div>
+
+            <button type="submit">LƯU ĐỊA CHỈ</button>
+        </form>
+    </main>
+</div>

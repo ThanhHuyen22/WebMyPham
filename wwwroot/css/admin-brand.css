@@ -1,0 +1,151 @@
+﻿.brand-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 70px 30px 120px;
+}
+
+.brand-hero-new {
+    max-width: 760px;
+    margin-bottom: 55px;
+}
+
+    .brand-hero-new p,
+    .brand-feature-content p {
+        font-size: 11px;
+        letter-spacing: 3px;
+        font-weight: 800;
+        color: #777;
+    }
+
+    .brand-hero-new h1 {
+        font-size: 46px;
+        line-height: 1.08;
+        margin: 18px 0;
+    }
+
+    .brand-hero-new span {
+        display: block;
+        color: #555;
+        line-height: 1.7;
+        margin-bottom: 35px;
+    }
+
+.brand-tabs {
+    display: flex;
+    gap: 14px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 22px;
+}
+
+    .brand-tabs button {
+        border: none;
+        padding: 9px 20px;
+        border-radius: 20px;
+        background: #eee;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+        .brand-tabs button.active {
+            background: #000;
+            color: #fff;
+        }
+
+.brand-feature {
+    display: grid;
+    grid-template-columns: 1.2fr .9fr;
+    gap: 35px;
+    align-items: center;
+    margin-bottom: 70px;
+}
+
+    .brand-feature img {
+        width: 100%;
+        height: 390px;
+        object-fit: cover;
+    }
+
+.brand-feature-content h2 {
+    font-size: 38px;
+    line-height: 1.08;
+    margin: 14px 0;
+}
+
+.brand-feature-content span {
+    display: block;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.brand-feature-content a {
+    color: #111;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.brand-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    padding: 28px;
+}
+
+    .brand-card img {
+        width: 100%;
+        height: 310px;
+        object-fit: cover;
+        margin-bottom: 24px;
+    }
+
+    .brand-card h2 {
+        font-size: 30px;
+        margin: 0 0 12px;
+    }
+
+    .brand-card p {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .brand-card a {
+        display: inline-block;
+        margin-top: 18px;
+        color: #111;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+.brand-newsletter {
+    margin-top: 80px;
+    background: #eee;
+    text-align: center;
+    padding: 70px 30px;
+}
+
+    .brand-newsletter h2 {
+        font-size: 38px;
+        margin: 0 0 14px;
+    }
+
+    .brand-newsletter input {
+        width: 330px;
+        height: 46px;
+        border: 1px solid #ccc;
+        padding: 0 15px;
+    }
+
+    .brand-newsletter button {
+        width: 120px;
+        height: 46px;
+        background: #000;
+        color: #fff;
+        border: none;
+        font-weight: 700;
+    }

@@ -1,0 +1,154 @@
+﻿@model WebMyPham.Models.Order
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+    var details = ViewBag.OrderDetails as List<WebMyPham.Models.OrderDetail>;
+}
+
+<link rel="stylesheet" href="/css/customer-order-detail.css" />
+
+<div class="customer-order-detail">
+
+    <div class="order-detail-breadcrumb">
+        TÀI KHOẢN › LỊCH SỬ ĐƠN HÀNG › <b>CHI TIẾT ĐƠN HÀNG #SKN-@Model.Id.ToString("0000")</b>
+    </div>
+
+    <div class="order-detail-header">
+        <div>
+            <h1>Chi tiết đơn hàng #SKN-@Model.Id.ToString("0000")</h1>
+            <div>
+                <span class="status-badge">@Model.Status</span>
+                <span>Ngày đặt: @Model.OrderDate.ToString("dd/MM/yyyy")</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a class="btn-outline" href="/Account/OrderHistory">QUAY LẠI</a>
+
+            @if (Model.Status == "Đang xử lý" || Model.Status == "Chờ thanh toán")
+            {
+                <a class="btn-black"
+                   href="/Account/CancelOrder/@Model.Id"
+                   onclick="return confirm('Bạn có chắc muốn hủy đơn hàng này không?')">
+                    HỦY ĐƠN HÀNG
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="order-detail-grid">
+
+        <div class="left-col">
+
+            <div class="detail-card product-card-box">
+                <h2>Sản phẩm</h2>
+
+                <div class="product-table-head">
+                    <span>SẢN PHẨM</span>
+                    <span>ĐƠN GIÁ</span>
+                    <span>SỐ LƯỢNG</span>
+                    <span>THÀNH TIỀN</span>
+                </div>
+
+                @if (details != null)
+                {
+                    foreach (var item in details)
+                    {
+                        <div class="product-row">
+                            <div>
+                                <strong>@item.ProductName</strong>
+                                <p>Dung tích: 30ml</p>
+                            </div>
+
+                            <span>@item.Price.ToString("N0")đ</span>
+                            <span>@item.Quantity</span>
+                            <b>@((item.Price * item.Quantity).ToString("N0"))đ</b>
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="info-grid">
+                <div class="detail-card">
+                    <h2>🚚 Địa chỉ nhận hàng</h2>
+                    <p><b>@Model.FullName</b></p>
+                    <p>@Model.Phone</p>
+                    <p>@Model.Address, @Model.Ward, @Model.City</p>
+                </div>
+
+                <div class="detail-card">
+                    <h2>💳 Thanh toán</h2>
+                    <p class="small-title">PHƯƠNG THỨC</p>
+                    <p><b>@Model.PaymentMethod</b></p>
+                    <p class="paid">✓ Đã ghi nhận đơn hàng</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="right-col">
+
+            <div class="detail-card">
+                <h2>Tổng kết</h2>
+
+                <div class="summary-line">
+                    <span>Tạm tính</span>
+                    <b>@Model.TotalAmount.ToString("N0")đ</b>
+                </div>
+
+                <div class="summary-line">
+                    <span>Phí vận chuyển</span>
+                    <b>0đ</b>
+                </div>
+
+                <hr />
+
+                <div class="summary-total">
+                    <span>Tổng cộng</span>
+                    <b>@Model.TotalAmount.ToString("N0")đ</b>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h2>Lộ trình đơn hàng</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item active">
+                        <span></span>
+                        <div>
+                            <b>Đặt hàng thành công</b>
+                            <p>@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item active">
+                        <span></span>
+                        <div>
+                            <b>Xác nhận đơn hàng</b>
+                            <p>@Model.Status</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item @(Model.Status == "Đang giao" || Model.Status == "Đã giao" ? "active" : "")">
+                        <span></span>
+                        <div>
+                            <b>Đang giao hàng</b>
+                            <p>Đơn vị vận chuyển đã lấy hàng</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item @(Model.Status == "Đã giao" ? "active" : "")">
+                        <span></span>
+                        <div>
+                            <b>Giao hàng thành công</b>
+                            <p>Dự kiến sau khi giao</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

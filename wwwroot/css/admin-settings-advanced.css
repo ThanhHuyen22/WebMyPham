@@ -1,0 +1,42 @@
+/* Unified admin settings sub-pages */
+.admin-settings-page { color:#111; }
+.admin-settings-head { display:flex; justify-content:space-between; align-items:flex-start; gap:28px; margin-bottom:34px; }
+.admin-settings-head h1 { font-size:42px; line-height:1.1; margin:0 0 10px; font-weight:900; letter-spacing:-1px; }
+.admin-settings-head p { max-width:760px; color:#555; font-size:16px; line-height:1.55; margin:0; }
+.setting-success { background:#e8fff0; color:#15803d; border:1px solid #b8efc5; padding:14px 18px; border-radius:8px; margin-bottom:20px; font-weight:800; }
+.setting-error { background:#ffe8e8; color:#b91c1c; border:1px solid #ffcaca; padding:14px 18px; border-radius:8px; margin-bottom:20px; font-weight:800; }
+.settings-shell { display:grid; grid-template-columns:320px minmax(0,1fr); gap:34px; align-items:start; }
+.settings-left { display:grid; gap:12px; }
+.settings-search { width:100%; border:1px solid #ccc; padding:14px 16px; background:#fff; margin-bottom:4px; }
+.settings-menu-link { display:flex; align-items:center; gap:16px; background:#fff; border:1px solid #ccc; color:#111; text-decoration:none; padding:18px; border-radius:8px; }
+.settings-menu-link.active { border-color:#111; box-shadow:inset 4px 0 0 #111; }
+.settings-menu-link .icon { width:44px; height:44px; background:#eee; display:flex; align-items:center; justify-content:center; border-radius:7px; font-size:20px; flex-shrink:0; }
+.settings-menu-link.active .icon { background:#000; color:#fff; }
+.settings-menu-link h3 { margin:0 0 5px; font-size:16px; }
+.settings-menu-link p { margin:0; font-size:12px; color:#666; }
+.settings-panel { background:#fff; border:1px solid #ccc; border-radius:10px; padding:34px 42px; }
+.settings-panel h2 { margin:0 0 26px; font-size:22px; padding-bottom:20px; border-bottom:1px solid #ddd; }
+.form-row { display:grid; grid-template-columns:190px 1fr; gap:28px; align-items:start; margin-bottom:24px; }
+.form-row label { font-weight:800; padding-top:13px; }
+.form-row input, .form-row textarea, .form-row select { width:100%; border:1px solid #aaa; padding:14px 16px; font-size:15px; background:#fff; }
+.form-row textarea { min-height:130px; resize:vertical; }
+.settings-actions { border-top:1px solid #ddd; margin:30px -42px -34px; padding:24px 42px; display:flex; justify-content:flex-end; align-items:center; gap:24px; }
+.btn-black { background:#000; color:#fff; border:1px solid #000; padding:14px 30px; font-weight:900; text-decoration:none; display:inline-block; cursor:pointer; }
+.btn-outline { background:#fff; color:#111; border:1px solid #111; padding:13px 25px; font-weight:900; text-decoration:none; display:inline-block; cursor:pointer; }
+.settings-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(280px,.9fr); gap:28px; align-items:start; }
+.settings-card { background:#fff; border:1px solid #ddd; padding:28px; }
+.settings-card h2, .settings-card h3 { margin-top:0; }
+.seo-preview { border:1px solid #eee; padding:24px; background:#fff; }
+.seo-url { color:#555; font-size:13px; margin-bottom:10px; }
+.seo-title-preview { color:#1a0dab; font-size:20px; line-height:1.25; margin-bottom:8px; }
+.seo-desc-preview { color:#444; line-height:1.5; }
+.policy-editor textarea { width:100%; min-height:640px; border:1px solid #ddd; padding:28px; font-size:16px; line-height:1.65; }
+.stat-card, .shipping-card, .payment-card, .staff-card { border:1px solid #ddd; background:#fff; padding:24px; margin-bottom:20px; }
+.black-card { background:#000; color:#fff; }
+.switch-row { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.staff-table { width:100%; border-collapse:collapse; background:#fff; border:1px solid #ddd; }
+.staff-table th { background:#f5f2ef; text-align:left; padding:16px; font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+.staff-table td { padding:18px 16px; border-top:1px solid #eee; }
+.inline-form { display:inline-flex; gap:8px; align-items:center; }
+.role-badge { background:#111; color:#fff; padding:6px 10px; font-size:11px; border-radius:4px; }
+@media(max-width:1000px){ .settings-shell,.settings-grid{grid-template-columns:1fr;} .form-row{grid-template-columns:1fr;} }

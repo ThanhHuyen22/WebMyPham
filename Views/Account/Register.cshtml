@@ -1,0 +1,79 @@
+@model WebMyPham.Models.User
+
+@{
+    ViewData["Title"] = "Đăng ký";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="/css/register.css?v=1" />
+</head>
+<body>
+
+    <div class="register-page">
+
+        <form method="post" action="/Account/Register" class="register-box">
+
+            <h1>Tạo tài khoản mới</h1>
+            <p class="subtitle">
+                Chào mừng bạn đến với cộng đồng làm đẹp chuyên nghiệp của Skince.
+            </p>
+
+            <div class="form-group">
+                <label>Họ và tên</label>
+                <input asp-for="FullName" />
+            </div>
+
+            <div class="form-group">
+                <label>Địa chỉ Email</label>
+                <input asp-for="Email" type="email" />
+            </div>
+
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input asp-for="Password" type="password" />
+            </div>
+
+            <div class="form-group">
+                <label>Xác nhận mật khẩu</label>
+                <input name="ConfirmPassword" type="password" />
+            </div>
+
+            <button type="submit" class="register-btn">
+                ĐĂNG KÝ THÀNH VIÊN
+            </button>
+
+            <div class="divider">
+                <span></span>
+                <p>HOẶC ĐĂNG KÝ BẰNG</p>
+                <span></span>
+            </div>
+
+            <div class="social-buttons">
+                <button type="button">🌈 GOOGLE</button>
+                <button type="button">🔵 FACEBOOK</button>
+            </div>
+
+            <div class="login-link">
+                Đã là thành viên?
+                <a href="/Account/Login">Đăng nhập</a>
+            </div>
+
+        </form>
+
+    </div>
+
+    <footer class="register-footer">
+        <p>© 2024 SKINCE. ALL RIGHTS RESERVED.</p>
+        <div>
+            <a href="#">QUY ĐỊNH BẢO MẬT</a>
+            <a href="#">ĐIỀU KHOẢN</a>
+        </div>
+    </footer>
+
+</body>
+</html>
