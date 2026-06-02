@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using WebMyPham.Models;
 using Microsoft.AspNetCore.Http;
 using System.IO;
+using ClosedXML.Excel;
 
 namespace WebMyPham.Controllers
 {
@@ -101,23 +102,73 @@ namespace WebMyPham.Controllers
         }
 
         // XUẤT BÁO CÁO
+        // XUẤT BÁO CÁO EXCEL
         public IActionResult ExportReport()
         {
-            var orders = _context.Orders.ToList();
+            var orders = _context.Orders
+                .OrderByDescending(x => x.Id)
+                .ToList();
 
-            var csv = "Id,KhachHang,Email,TongTien,TrangThai,NgayDat\n";
-
-            foreach (var item in orders)
+            using (var workbook = new XLWorkbook())
             {
-                csv += $"{item.Id},{item.FullName},{item.UserEmail},{item.TotalAmount},{item.Status},{item.OrderDate:dd/MM/yyyy}\n";
+                var ws = workbook.Worksheets.Add("BaoCaoDonHang");
+
+                ws.Cell(1, 1).Value = "Mã đơn";
+                ws.Cell(1, 2).Value = "Khách hàng";
+                ws.Cell(1, 3).Value = "Email";
+                ws.Cell(1, 4).Value = "Số điện thoại";
+                ws.Cell(1, 5).Value = "Địa chỉ";
+                ws.Cell(1, 6).Value = "Thanh toán";
+                ws.Cell(1, 7).Value = "Tổng tiền";
+                ws.Cell(1, 8).Value = "Trạng thái";
+                ws.Cell(1, 9).Value = "Ngày đặt";
+
+                var header = ws.Range("A1:I1");
+                header.Style.Font.Bold = true;
+                header.Style.Fill.BackgroundColor = XLColor.LightBlue;
+                header.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                header.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                header.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+
+                int row = 2;
+
+                foreach (var item in orders)
+                {
+                    ws.Cell(row, 1).Value = "#SK-" + item.Id.ToString("00000");
+                    ws.Cell(row, 2).Value = item.FullName;
+                    ws.Cell(row, 3).Value = item.UserEmail;
+                    ws.Cell(row, 4).Value = item.Phone;
+                    ws.Cell(row, 5).Value = $"{item.Address}, {item.Ward}, {item.City}";
+                    ws.Cell(row, 6).Value = item.PaymentMethod;
+                    ws.Cell(row, 7).Value = item.TotalAmount;
+                    ws.Cell(row, 8).Value = item.Status;
+                    ws.Cell(row, 9).Value = item.OrderDate;
+
+                    row++;
+                }
+
+                var table = ws.Range($"A1:I{row - 1}");
+                table.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                table.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+                table.Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+
+                ws.Column(7).Style.NumberFormat.Format = "#,##0 đ";
+                ws.Column(9).Style.DateFormat.Format = "dd/MM/yyyy";
+
+                ws.Columns().AdjustToContents();
+
+                using (var stream = new MemoryStream())
+                {
+                    workbook.SaveAs(stream);
+
+                    return File(
+                        stream.ToArray(),
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        $"BaoCaoDonHang_{DateTime.Now:yyyyMMddHHmmss}.xlsx"
+                    );
+                }
             }
-
-            return File(
-                System.Text.Encoding.UTF8.GetBytes(csv),
-                "text/csv",
-                "BaoCaoDonHang.csv");
         }
-
         // QUẢN LÝ ĐƠN HÀNG
         public IActionResult Orders(string? keyword, string? status, DateTime? orderDate, string? paymentMethod, string? priceRange)
         {
